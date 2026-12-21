@@ -6,7 +6,7 @@
     "wedding-burgundy-invitation": {
       "projectType": "application", "root": "", "sourceRoot": "src", "prefix": "app",
       "architect": {
-        "build": {"builder": "@angular/build:application", "options": {"browser": "src/main.ts", "index": "src/index.html", "tsConfig": "tsconfig.app.json", "styles": ["src/styles.scss"], "assets": [{"glob": "**/*", "input": "public"}]}, "configurations": {"production": {"optimization": true, "outputHashing": "all"}, "development": {"optimization": false, "sourceMap": true}}, "defaultConfiguration": "development"},
+        "build": {"builder": "@angular/build:application", "options": {"browser": "src/main.ts", "index": "src/index.html", "tsConfig": "tsconfig.app.json", "styles": ["src/styles.scss"], "assets": [{"glob": "**/*", "input": "public"}]}, "configurations": {"production": {"optimization": {"scripts": true, "styles": {"minify": true, "inlineCritical": true}, "fonts": {"inline": false}}, "outputHashing": "all", "budgets": [{"type": "initial", "maximumWarning": "600kB", "maximumError": "1MB"}]}, "development": {"optimization": false, "sourceMap": true}}, "defaultConfiguration": "production"},
         "serve": {"builder": "@angular/build:dev-server", "configurations": {"production": {"buildTarget": "wedding-burgundy-invitation:build:production"}, "development": {"buildTarget": "wedding-burgundy-invitation:build:development"}}, "defaultConfiguration": "development"}
       }
     }
