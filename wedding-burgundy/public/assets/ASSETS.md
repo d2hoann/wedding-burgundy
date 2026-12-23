@@ -8,6 +8,16 @@ Created on 2026-10-19 with the built-in ImageGen tool. All people depicted are f
 - `paper-grain.svg`: locally authored procedural paper grain; no third-party source assets.
 - The original `couple.svg`, `photo-2.svg`, `photo-3.svg` remain available but are not used by the redesigned page.
 
+## Soft beige theme (2026-12-23)
+
+The page now uses these files. No third-party assets; nothing here comes from a new AI image run.
+
+- `branch-long.webp`, `branch-short.webp`, `wax-seal.webp`, `paper.webp`: drawn procedurally on canvas for this project.
+- `spray-soft.webp`: `botanical-spray.webp` recolored from burgundy to dusty rose.
+- `photo-studio.webp`, `photo-garden.webp`: the two demo photos below, with only the burgundy flowers recolored.
+- `photo-groom`, `photo-bride`, `photo-bouquet`, `photo-hands`, `photo-roses`, `photo-steps` (.webp): crops of those two photos.
+- `wedding-portrait.webp`, `wedding-garden.webp`, `botanical-spray.webp`, `paper-grain.svg` are kept as originals and no longer used by the page.
+
 ## Final prompts
 
 ### Wedding portrait — generate

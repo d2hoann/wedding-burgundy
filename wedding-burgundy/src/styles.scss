@@ -1,19 +1,20 @@
 :root {
   font-family: 'Montserrat', sans-serif;
-  color: #5a2630;
-  background: #e8ded0;
+  color: #65544a;
+  background: #faf3ee;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: radial-gradient(ellipse at top, #f4ede3, #e5d8c8); }
+body { margin: 0; background: #faf3ee url('/assets/paper.webp') 0 0 / 420px; background-blend-mode: multiply; }
 body.photo-open { overflow: hidden; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid #be9a64; outline-offset: 5px; }
-::selection { background: #742337; color: #fff7e9; }
+:focus-visible { outline: 2px solid #8d776a; outline-offset: 4px; }
+::selection { background: #7d6a5f; color: #fbf5ee; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

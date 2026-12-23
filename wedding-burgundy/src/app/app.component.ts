@@ -1,6 +1,7 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from './icon.component';
 import { RevealDirective } from './reveal.directive';
 import { WEDDING } from './wedding-data';
 
@@ -10,7 +11,7 @@ type RSVP = { name: string; count: number; attending: boolean };
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, RevealDirective],
+  imports: [CommonModule, FormsModule, IconComponent, RevealDirective],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -24,7 +25,7 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly showGift = signal(false);
   readonly giftTab = signal<'groom' | 'bride'>('groom');
   readonly musicPlaying = signal(false);
-  readonly countdown = signal({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  readonly countdown = signal<{ value: string; label: string }[]>([]);
   readonly wishes = signal<Wish[]>([]);
   readonly rsvpDone = signal(false);
   readonly wishDone = signal(false);
@@ -32,11 +33,11 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly wishError = signal('');
   readonly musicError = signal('');
   readonly guestLabel = signal('');
-  readonly petals = Array.from({ length: 12 }, (_, i) => i);
+  readonly petals = Array.from({ length: 5 }, (_, i) => i);
   readonly weekDays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
   readonly weddingDate = new Date(this.w.weddingISO);
   readonly weekday = this.weddingDate.toLocaleDateString('vi-VN', { weekday: 'long', timeZone: 'Asia/Ho_Chi_Minh' });
-  readonly monthLabel = this.weddingDate.toLocaleDateString('vi-VN', { month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
+  readonly lunarText = this.makeLunarText();
   readonly dateText = this.weddingDate.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' });
   readonly calendarDays = this.makeCalendar();
   readonly calendarUrl = this.makeCalendarUrl();
@@ -77,15 +78,19 @@ export class AppComponent implements OnInit, OnDestroy {
       this.opened.set(true);
       this.doc.body.classList.add('invitation-opened');
       this.doc.defaultView?.scrollTo({ top: 0, behavior: 'instant' });
-    }, reducedMotion ? 0 : 1000);
+    }, reducedMotion ? 0 : 1900);
   }
 
   private tick(): void {
-    let remaining = Math.max(0, this.weddingDate.getTime() - Date.now());
+    let remaining = this.weddingDate.getTime() - Date.now();
+    if (remaining <= 0) { this.countdown.set([]); return; }
     const days = Math.floor(remaining / 86400000); remaining %= 86400000;
     const hours = Math.floor(remaining / 3600000); remaining %= 3600000;
     const minutes = Math.floor(remaining / 60000); remaining %= 60000;
-    this.countdown.set({ days, hours, minutes, seconds: Math.floor(remaining / 1000) });
+    this.countdown.set([
+      { value: this.pad(days), label: 'ngày' }, { value: this.pad(hours), label: 'giờ' },
+      { value: this.pad(minutes), label: 'phút' }, { value: this.pad(Math.floor(remaining / 1000)), label: 'giây' }
+    ]);
   }
 
   pad(value: number): string { return String(value).padStart(2, '0'); }
@@ -183,6 +188,17 @@ export class AppComponent implements OnInit, OnDestroy {
     const cells: (number | null)[] = [...Array<number | null>(offset).fill(null), ...Array.from({ length }, (_, index) => index + 1)];
     while (cells.length % 7) cells.push(null);
     return cells;
+  }
+
+  private makeLunarText(): string {
+    // shortcut: âm lịch Trung Quốc có sẵn trong trình duyệt, thay bằng lịch Việt nếu cưới đúng tháng hai lịch lệch nhau.
+    const parts = new Intl.DateTimeFormat('en-u-ca-chinese', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).formatToParts(this.weddingDate);
+    const part = (type: string) => parseInt(parts.find(item => (item.type as string) === type)?.value ?? '', 10);
+    const [day, month, year] = [part('day'), part('month'), part('relatedYear')];
+    if (![day, month, year].every(Number.isFinite)) return '';
+    const can = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'][(year - 4) % 10];
+    const chi = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'][(year - 4) % 12];
+    return `Tức ngày ${day} tháng ${month} năm ${can} ${chi}`;
   }
 
   private makeCalendarUrl(): string {

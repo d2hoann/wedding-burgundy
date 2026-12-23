@@ -1,190 +1,225 @@
 <div class="site-shell">
   @if (!opened()) {
-    <section class="welcome" [class.is-opening]="opening()" aria-label="Lời mời đám cưới">
-      <div class="floating-hearts" aria-hidden="true">
-        @for (petal of petals; track petal) {
-          <span [style.--i]="petal">♥</span>
-        }
-      </div>
-      <p class="welcome-eyebrow">A LITTLE INVITATION, A LIFETIME OF LOVE</p>
-      <div class="welcome-card">
-        <img src="assets/botanical-spray.webp" class="welcome-flowers top" alt="" width="160" height="240" />
-        <span class="wax-seal" aria-hidden="true">♥</span>
-        <p class="card-eyebrow">THE WEDDING OF</p>
-        <h1 class="welcome-names">{{ w.groom }}<span>&</span>{{ w.bride }}</h1>
-        <div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
-        <p class="welcome-date">{{ dateText }}</p>
-        <p class="welcome-salutation">Trân trọng kính mời</p>
+    <section class="cover" [class.is-opening]="opening()" aria-label="Lời mời đám cưới">
+      <div class="door door-left"><img src="assets/branch-long.webp" alt="" width="560" height="860" /></div>
+      <div class="door door-right"><img src="assets/branch-long.webp" alt="" width="560" height="860" /></div>
+      <div class="cover-tag">
+        <p class="cover-script">Save the date</p>
+        <h1 class="cover-names">{{ w.groom }}<span>&</span>{{ w.bride }}</h1>
+        <p class="cover-date">{{ w.day }} . {{ w.month }} . {{ w.year }}</p>
+        <p class="cover-salutation">Trân trọng kính mời</p>
         @if (guestLabel()) { <p class="guest-label">{{ guestLabel() }}</p> }
         <button type="button" class="open-btn" (click)="openInvitation()" [disabled]="opening()">
-          <span>{{ opening() ? 'Đang mở lời yêu thương…' : 'Mở thiệp' }}</span><span aria-hidden="true">↗</span>
+          <img src="assets/wax-seal.webp" alt="" width="360" height="360" />
+          <span>Chạm để mở thiệp</span>
         </button>
-        <img src="assets/botanical-spray.webp" class="welcome-flowers bottom" alt="" width="160" height="240" />
       </div>
-      <p class="welcome-footer">MỘT NGÀY ĐẶC BIỆT · MỘT ĐỜI BÊN NHAU</p>
     </section>
-  } @else {
+  }
+  @if (opening() || opened()) {
     <main class="invitation">
+      <div class="petals" aria-hidden="true">
+        @for (petal of petals; track petal) { <span [style.--i]="petal"></span> }
+      </div>
+
       <header class="hero" id="home">
-        <p class="kicker hero-kicker">SAVE THE DATE</p>
-        <div class="photo-envelope" aria-label="Ảnh cưới minh họa trong phong bì">
-          <div class="envelope-back"></div>
-          <div class="photo-print"><img [src]="w.coverImage" alt="Cặp đôi trong ảnh cưới minh họa" width="1024" height="1536" fetchpriority="high" /><span>our forever begins here</span></div>
-          <img src="assets/botanical-spray.webp" class="envelope-flowers" alt="" width="180" height="270" />
-          <div class="envelope-front"></div>
-          <span class="gold-seal" aria-hidden="true">♡</span>
-        </div>
-        <p class="hero-intro">Cùng viết tiếp câu chuyện của chúng mình</p>
+        <div class="hero-photo"><img [src]="w.heroImage" alt="Cô dâu chú rể trong vườn hồng" width="1000" height="1500" fetchpriority="high" /></div>
+        <p class="hero-script">Save the date</p>
         <h1 id="invitation-title" class="hero-names" tabindex="-1">{{ w.groom }}<span>&</span>{{ w.bride }}</h1>
-        <p class="hero-date">{{ w.day }} <i>·</i> {{ w.month }} <i>·</i> {{ w.year }}</p>
-        <a class="scroll-indicator" [href]="sectionLink('ceremony')">LỜI MỜI TỪ TRÁI TIM<span aria-hidden="true">↓</span></a>
+        <p class="hero-date">{{ w.day }} . {{ w.month }} . {{ w.year }}</p>
       </header>
 
-      <section class="wine-panel ceremony" id="ceremony" appReveal aria-labelledby="ceremony-title">
-        <p class="kicker light">THE WEDDING CEREMONY</p>
+      <section class="envelope-section" appReveal aria-label="Phong bì ảnh cưới">
+        <div class="envelope">
+          <svg class="envelope-back" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h360v220H0z" fill="#cdb8a3" /><path d="M0 0h360v220H0z" fill="url(#env-shade)" /></svg>
+          <div class="print print-small"><img src="assets/photo-bouquet.webp" alt="Bó hoa cưới" loading="lazy" width="520" height="649" /></div>
+          <div class="print print-large"><img [src]="w.coverImage" alt="Ảnh cưới của hai bạn" loading="lazy" width="1000" height="1500" /></div>
+          <svg class="envelope-front" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="env-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5546" stop-opacity=".34" /><stop offset=".5" stop-color="#6b5546" stop-opacity=".1" /></linearGradient>
+              <linearGradient id="env-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe4d8" /><stop offset="1" stop-color="#e0d0be" /></linearGradient>
+              <linearGradient id="env-right" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#eee2d5" /><stop offset="1" stop-color="#dccbb8" /></linearGradient>
+              <linearGradient id="env-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ebe1" /><stop offset="1" stop-color="#e8dacb" /></linearGradient>
+              <filter id="env-shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-2" stdDeviation="3" flood-color="#5d483a" flood-opacity=".26" /></filter>
+            </defs>
+            <path d="M0 0Q4 0 8 5L176 122Q182 128 176 134L0 220z" fill="url(#env-left)" filter="url(#env-shadow)" />
+            <path d="M360 0Q356 0 352 5L184 122Q178 128 184 134L360 220z" fill="url(#env-right)" filter="url(#env-shadow)" />
+            <path d="M0 220L166 112Q180 103 194 112L360 220z" fill="url(#env-bottom)" filter="url(#env-shadow)" />
+          </svg>
+          <img src="assets/spray-soft.webp" class="envelope-flowers" alt="" loading="lazy" width="420" height="630" />
+          <img src="assets/wax-seal.webp" class="envelope-seal" alt="" loading="lazy" width="360" height="360" />
+        </div>
+        <p class="script-line">Cùng viết tiếp câu chuyện của chúng mình</p>
+      </section>
+
+      <section class="card" id="ceremony" appReveal aria-labelledby="ceremony-title">
+        <img src="assets/branch-long.webp" class="branch branch-right" alt="" loading="lazy" width="560" height="860" />
         <h2 class="section-title" id="ceremony-title">Thông tin lễ cưới</h2>
         <div class="families">
-          <div><span class="family-label">NHÀ TRAI</span><p>{{ w.groomFamily.father }}<br>{{ w.groomFamily.mother }}</p><small>{{ w.groomFamily.address }}</small></div>
-          <div><span class="family-label">NHÀ GÁI</span><p>{{ w.brideFamily.father }}<br>{{ w.brideFamily.mother }}</p><small>{{ w.brideFamily.address }}</small></div>
+          <div><span class="label">Nhà trai</span><p>{{ w.groomFamily.father }}<br>{{ w.groomFamily.mother }}</p><small>{{ w.groomFamily.address }}</small></div>
+          <div><span class="label">Nhà gái</span><p>{{ w.brideFamily.father }}<br>{{ w.brideFamily.mother }}</p><small>{{ w.brideFamily.address }}</small></div>
         </div>
-        <p class="ceremony-intro">TRÂN TRỌNG BÁO TIN<br>LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
-        <div class="ceremony-names"><h3>{{ w.groom }}</h3><span>CHÚ RỂ</span><i>&</i><h3>{{ w.bride }}</h3><span>CÔ DÂU</span></div>
-        <img src="assets/botanical-spray.webp" class="panel-flowers right" alt="" loading="lazy" width="160" height="240" />
-        <div class="fine-rule"></div>
-        <p class="small-caps">LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH VÀO LÚC</p>
-        <p class="ceremony-time">{{ w.ceremonyTime }}</p>
-        <div class="date-display"><span>{{ weekday }}</span><strong>{{ w.day }}</strong><span>THÁNG {{ w.month }}<br>{{ w.year }}</span></div>
-        <p class="ceremony-place">{{ w.venue }}</p>
+        <p class="announce">Trân trọng báo tin<br>lễ thành hôn của con chúng tôi</p>
+        <div class="ceremony-names"><h3>{{ w.groom }}</h3><i>&</i><h3>{{ w.bride }}</h3></div>
+        <p class="announce">Được cử hành vào lúc</p>
+        <p class="time">{{ w.ceremonyTime }}</p>
+        <div class="date-row"><span>{{ weekday }}</span><strong>{{ w.day }}</strong><span>Tháng {{ w.month }}</span></div>
+        <p class="year">{{ w.year }}</p>
+        @if (lunarText) { <p class="lunar">({{ lunarText }})</p> }
+        <p class="place">{{ w.venue }}</p>
       </section>
 
-      <section class="album-section" id="album" appReveal aria-labelledby="album-title">
-        <p class="kicker">LITTLE MOMENTS, FOREVER MEMORIES</p>
-        <h2 class="section-title" id="album-title">Chúng mình, bên nhau</h2>
-        <div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
-        <div class="gallery-main" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
-          <button type="button" class="gallery-photo" (click)="openPhoto(activePhoto(), $event)" aria-label="Phóng to ảnh cưới">
-            @for (photo of w.photos; track $index; let i = $index) {
-              <img [src]="photo" [class.active]="i === activePhoto()" [alt]="'Ảnh cưới minh họa ' + (i + 1)" loading="lazy" width="1024" height="1536" />
-            }
-            <span class="zoom-hint" aria-hidden="true">⤢</span>
-          </button>
-          <button type="button" class="gallery-nav prev" (click)="selectPhoto(activePhoto()-1)" aria-label="Ảnh trước">‹</button>
-          <button type="button" class="gallery-nav next" (click)="selectPhoto(activePhoto()+1)" aria-label="Ảnh tiếp theo">›</button>
-          <span class="photo-counter">{{ pad(activePhoto()+1) }} <i>/</i> {{ pad(w.photos.length) }}</span>
+      <section class="photo-band" appReveal aria-label="Lời nhắn">
+        <img [src]="w.bandImage" alt="Hai bàn tay nắm lấy nhau" loading="lazy" width="800" height="601" />
+        <p>Mình về chung<br>một nhà</p>
+      </section>
+
+      <section class="couple" appReveal aria-label="Chú rể và cô dâu">
+        <figure class="person">
+          <div class="print"><img [src]="w.groomImage" [alt]="'Chú rể ' + w.groom" loading="lazy" width="440" height="550" /></div>
+          <figcaption><span>Chú rể</span><h3>{{ w.groom }}</h3></figcaption>
+        </figure>
+        <figure class="person person-bride">
+          <div class="print"><img [src]="w.brideImage" [alt]="'Cô dâu ' + w.bride" loading="lazy" width="440" height="550" /></div>
+          <figcaption><span>Cô dâu</span><h3>{{ w.bride }}</h3></figcaption>
+        </figure>
+        <img src="assets/branch-short.webp" class="branch couple-branch" alt="" loading="lazy" width="620" height="480" />
+      </section>
+
+      <section class="card" appReveal aria-labelledby="reception-title">
+        <img src="assets/branch-long.webp" class="branch branch-left" alt="" loading="lazy" width="560" height="860" />
+        <h2 class="section-title" id="reception-title">Thông tin tiệc cưới</h2>
+        <p class="announce">Tiệc cưới sẽ diễn ra vào lúc</p>
+        <p class="time">{{ w.receptionTime }}</p>
+        <div class="date-row"><span>{{ weekday }}</span><strong>{{ w.day }}</strong><span>Tháng {{ w.month }}</span></div>
+        <p class="year">{{ w.year }}</p>
+        <div class="event-times"><div><span class="label">Đón khách</span><b>{{ w.ceremonyTime }}</b></div><div><span class="label">Khai tiệc</span><b>{{ w.receptionTime }}</b></div></div>
+        <div class="countdown" role="timer" aria-label="Đếm ngược tới ngày cưới">
+          @for (part of countdown(); track part.label) { <div><b>{{ part.value }}</b><small>{{ part.label }}</small></div> }
+          @empty { <p class="script-line">Ngày chung đôi đã đến</p> }
         </div>
-        <div class="gallery-thumbs" aria-label="Chọn ảnh cưới">
+        <div class="calendar" aria-label="Lịch ngày cưới">
+          <h3>Tháng {{ w.month }} / {{ w.year }}</h3>
+          <div class="calendar-grid"><div class="calendar-weekdays">@for (day of weekDays; track day) { <span>{{ day }}</span> }</div>
+            @for (day of calendarDays; track $index) { <span class="calendar-day" [class.wedding-day]="day === +w.day" [attr.aria-label]="day === +w.day ? 'Ngày cưới: ' + dateText : null">@if (day === +w.day) { <app-icon name="heart" /> }{{ day }}</span> }
+          </div>
+        </div>
+        <div class="actions">
+          <a [href]="sectionLink('rsvp')" class="btn"><app-icon name="letter" />Xác nhận tham dự</a>
+          <a [href]="calendarUrl" target="_blank" rel="noopener noreferrer" class="btn btn-line"><app-icon name="calendar" />Thêm vào lịch</a>
+        </div>
+      </section>
+
+      <section class="venue" appReveal aria-labelledby="venue-title">
+        <span class="label">Địa điểm tổ chức</span>
+        <h2 class="section-title" id="venue-title">{{ w.venue }}</h2>
+        <p>{{ w.address }}</p>
+        <a [href]="w.mapUrl" target="_blank" rel="noopener noreferrer" class="btn btn-line"><app-icon name="pin" />Xem chỉ đường</a>
+      </section>
+
+      <section class="card" appReveal aria-labelledby="timeline-title">
+        <img src="assets/branch-short.webp" class="branch timeline-branch" alt="" loading="lazy" width="620" height="480" />
+        <h2 class="section-title" id="timeline-title">Lịch trình ngày cưới</h2>
+        <ol class="timeline">
+          @for (event of w.schedule; track $index) { <li><app-icon [name]="event.icon" /><time>{{ event.time }}</time><div><h3>{{ event.title }}</h3><p>{{ event.note }}</p></div></li> }
+        </ol>
+      </section>
+
+      <section class="album" id="album" appReveal aria-labelledby="album-title">
+        <h2 class="section-title" id="album-title">Chúng mình, bên nhau</h2>
+        <div class="collage">
           @for (photo of w.photos; track $index; let i = $index) {
-            <button type="button" [class.selected]="i === activePhoto()" [attr.aria-pressed]="i === activePhoto()" [attr.aria-label]="'Xem ảnh ' + (i+1)" (click)="selectPhoto(i)"><img [src]="photo" alt="" loading="lazy" width="90" height="110" /></button>
+            <button type="button" (click)="openPhoto(i, $event)" [attr.aria-label]="'Phóng to: ' + photo.alt"><img [src]="photo.src" [alt]="photo.alt" loading="lazy" /></button>
           }
         </div>
-        <p class="handwritten">Và thế là, chúng mình có nhau.</p>
+        <p class="script-line">Và thế là, chúng mình có nhau</p>
       </section>
 
-      <section class="wine-panel reception" appReveal aria-labelledby="reception-title">
-        <p class="kicker light">A DAY TO REMEMBER</p>
-        <h2 class="section-title" id="reception-title">Hẹn bạn ngày chung đôi</h2>
-        <p class="small-caps">TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC</p>
-        <p class="reception-time">{{ w.receptionTime }}</p>
-        <div class="date-display"><span>{{ weekday }}</span><strong>{{ w.day }}</strong><span>THÁNG {{ w.month }}<br>{{ w.year }}</span></div>
-        <img src="assets/botanical-spray.webp" class="panel-flowers left" alt="" loading="lazy" width="160" height="240" />
-        <div class="event-times"><div><span>ĐÓN KHÁCH</span><strong>{{ w.ceremonyTime }}</strong></div><div><span>KHAI TIỆC</span><strong>{{ w.receptionTime }}</strong></div></div>
-        <div class="calendar" aria-label="Lịch ngày cưới">
-          <h3>{{ monthLabel }}</h3>
-          <div class="calendar-grid"><div class="calendar-weekdays">@for (day of weekDays; track day) { <span>{{ day }}</span> }</div>
-            @for (day of calendarDays; track $index) { <span class="calendar-day" [class.wedding-day]="day === +w.day" [attr.aria-label]="day === +w.day ? 'Ngày cưới: ' + dateText : null">{{ day }}@if (day === +w.day) { <i aria-hidden="true">♥</i> }</span> }
-          </div>
-          <a [href]="calendarUrl" target="_blank" rel="noopener noreferrer" class="calendar-link">＋ Thêm vào lịch của bạn</a>
-        </div>
-        <a [href]="sectionLink('rsvp')" class="cream-btn">XÁC NHẬN THAM DỰ <span aria-hidden="true">↗</span></a>
-        <div class="venue"><span class="small-caps">ĐỊA ĐIỂM TỔ CHỨC</span><h3>{{ w.venue }}</h3><p>{{ w.address }}</p><a [href]="w.mapUrl" target="_blank" rel="noopener noreferrer" class="text-link">Xem chỉ đường <span aria-hidden="true">↗</span></a></div>
+      <section class="dress" appReveal aria-labelledby="dress-title">
+        <h2 class="section-title" id="dress-title">Trang phục</h2>
+        <p class="note">Cùng chúng mình tạo nên một ngày thật đẹp với những gam màu dịu dàng.</p>
+        <div class="swatches">@for (color of w.dressCode; track color.name) { <div><span [style.background-color]="color.hex"></span><small>{{ color.name }}</small></div> }</div>
       </section>
 
-      <section class="countdown-section" appReveal aria-labelledby="countdown-title">
-        <p class="kicker">EVERY SECOND BRINGS US CLOSER</p>
-        <h2 class="section-title" id="countdown-title">Đếm từng khoảnh khắc</h2>
-        <div class="countdown"><div><b>{{ pad(countdown().days) }}</b><small>NGÀY</small></div><span>:</span><div><b>{{ pad(countdown().hours) }}</b><small>GIỜ</small></div><span>:</span><div><b>{{ pad(countdown().minutes) }}</b><small>PHÚT</small></div><span>:</span><div><b>{{ pad(countdown().seconds) }}</b><small>GIÂY</small></div></div>
-        <div class="ornament" aria-hidden="true"><span></span>♡<span></span></div>
-      </section>
-
-      <section class="dress-section" appReveal aria-labelledby="dress-title">
-        <p class="kicker">A LITTLE NOTE FOR OUR GUESTS</p>
-        <h2 class="section-title" id="dress-title">Dress code</h2>
-        <p>Cùng chúng mình tạo nên một ngày thật đẹp<br>với những gam màu dịu dàng.</p>
-        <div class="dress-swatches">@for (color of w.dressCode; track color.name) { <div><span [style.background]="color.hex"></span><small>{{ color.name }}</small></div> }</div>
-      </section>
-
-      <section class="wine-panel timeline-section" appReveal aria-labelledby="timeline-title">
-        <p class="kicker light">THE ORDER OF OUR DAY</p>
-        <h2 class="section-title" id="timeline-title">Lịch trình ngày cưới</h2>
-        <ol class="timeline">@for (event of w.schedule; track $index) { <li><time>{{ event.time }}</time><span class="timeline-dot" aria-hidden="true">{{ event.icon }}</span><div><h3>{{ event.title }}</h3><p>{{ event.note }}</p></div></li> }</ol>
-        <img src="assets/botanical-spray.webp" class="timeline-flowers" alt="" loading="lazy" width="140" height="210" />
-      </section>
-
-      <section class="rsvp-section" id="rsvp" appReveal aria-labelledby="rsvp-title">
-        <p class="kicker">YOUR PRESENCE IS OUR PRESENT</p>
+      <section class="card" id="rsvp" appReveal aria-labelledby="rsvp-title">
+        <img src="assets/branch-long.webp" class="branch branch-right rsvp-branch" alt="" loading="lazy" width="560" height="860" />
         <h2 class="section-title" id="rsvp-title">Bạn sẽ đến chứ?</h2>
-        <p class="section-description">Ngày vui sẽ trọn vẹn hơn<br>khi có bạn ở đây, cùng chúng mình.</p>
+        <p class="note">Ngày vui sẽ trọn vẹn hơn khi có bạn ở đây, cùng chúng mình.</p>
         @if (rsvpDone()) {
-          <div class="success-message" role="status"><span aria-hidden="true">♡</span><h3>Cảm ơn bạn thật nhiều!</h3><p>Phản hồi của bạn đã được lưu trên trình duyệt này.</p><button type="button" class="text-link" (click)="rsvpDone.set(false)">Gửi phản hồi khác</button></div>
+          <div class="success-message" role="status"><app-icon name="heart" /><h3>Cảm ơn bạn thật nhiều!</h3><p>Phản hồi của bạn đã được lưu trên trình duyệt này.</p><button type="button" class="text-link" (click)="rsvpDone.set(false)">Gửi phản hồi khác</button></div>
         } @else {
           <form class="wedding-form" (ngSubmit)="submitRSVP()" #rsvpForm="ngForm">
             <label>Họ và tên<input name="guest" type="text" [(ngModel)]="guestName" placeholder="Tên thân thương của bạn" autocomplete="name" maxlength="80" required /></label>
-            <label>Bạn sẽ tham dự chứ?<select name="attending" [(ngModel)]="attending"><option [ngValue]="true">Có, mình sẽ đến chung vui ♡</option><option [ngValue]="false">Rất tiếc, mình không thể tham dự</option></select></label>
+            <label>Bạn sẽ tham dự chứ?<select name="attending" [(ngModel)]="attending"><option [ngValue]="true">Có, mình sẽ đến chung vui</option><option [ngValue]="false">Rất tiếc, mình không thể tham dự</option></select></label>
             @if (attending) { <label>Số người tham dự<input name="count" type="number" min="1" max="20" step="1" [(ngModel)]="guestCount" required /></label> }
             @if (rsvpError()) { <p class="form-error" role="alert">{{ rsvpError() }}</p> }
-            <button class="primary-btn" type="submit" [disabled]="rsvpForm.invalid">GỬI LỜI XÁC NHẬN <span aria-hidden="true">♡</span></button>
+            <button class="btn" type="submit" [disabled]="rsvpForm.invalid"><app-icon name="letter" />Gửi lời xác nhận</button>
           </form>
         }
-        <p class="demo-note">Bản demo · Phản hồi chỉ lưu trên trình duyệt này.</p>
+        <p class="demo-note">Bản demo, phản hồi chỉ lưu trên trình duyệt này.</p>
       </section>
 
-      <section class="wishes-section" appReveal aria-labelledby="wishes-title">
-        <p class="kicker">WORDS WE WILL KEEP FOREVER</p>
+      <section class="wishes" appReveal aria-labelledby="wishes-title">
         <h2 class="section-title" id="wishes-title">Sổ lưu bút</h2>
-        <p class="section-description">Gửi đôi lời yêu thương cho ngày chúng mình về chung một nhà.</p>
+        <p class="note">Gửi đôi lời yêu thương cho ngày chúng mình về chung một nhà.</p>
         <form class="wedding-form" (ngSubmit)="submitWish()" #wishForm="ngForm">
           <label>Tên của bạn<input name="wishName" [(ngModel)]="wishName" maxlength="80" autocomplete="name" required placeholder="Ai đang gửi yêu thương thế?" /></label>
           <label>Lời chúc<textarea name="wishMessage" [(ngModel)]="wishMessage" rows="4" maxlength="800" required placeholder="Viết một lời chúc thật xinh…"></textarea></label>
           @if (wishError()) { <p class="form-error" role="alert">{{ wishError() }}</p> }
-          <button class="primary-btn" type="submit" [disabled]="wishForm.invalid">GỬI LỜI CHÚC <span aria-hidden="true">↗</span></button>
+          <button class="btn" type="submit" [disabled]="wishForm.invalid"><app-icon name="heart" />Gửi lời chúc</button>
         </form>
-        @if (wishDone()) { <p class="form-feedback" role="status">♡ Đã lưu lời chúc trên trình duyệt này.</p> }
-        <div class="wish-list">@for (wish of wishes(); track $index) { <article><div><strong>{{ wish.name }}</strong><time>{{ wish.time }}</time></div><p>{{ wish.message }}</p><span aria-hidden="true">♡</span></article> } @empty { <p class="empty-wishes">Trang đầu tiên đang chờ lời chúc của bạn…</p> }</div>
+        @if (wishDone()) { <p class="form-feedback" role="status">Đã lưu lời chúc trên trình duyệt này.</p> }
+        <div class="wish-list">@for (wish of wishes(); track $index) { <article><div><strong>{{ wish.name }}</strong><time>{{ wish.time }}</time></div><p>{{ wish.message }}</p></article> } @empty { <p class="empty-wishes">Trang đầu tiên đang chờ lời chúc của bạn…</p> }</div>
       </section>
 
-      <section class="gift-section" appReveal aria-labelledby="gift-title">
-        <p class="kicker">WITH LOVE & GRATITUDE</p>
+      <section class="gift" appReveal aria-labelledby="gift-title">
         <h2 class="section-title" id="gift-title">Hộp quà mừng</h2>
-        <button class="gift-box" type="button" (click)="showGift.set(!showGift())" [class.unwrapped]="showGift()" [attr.aria-expanded]="showGift()" aria-controls="gift-panel" [attr.aria-label]="showGift() ? 'Đóng hộp mừng cưới' : 'Mở hộp mừng cưới'"><span class="gift-lid"></span><span class="gift-base"></span><span class="gift-ribbon"></span><span class="gift-bow">୨୧</span><span class="gift-heart">♡</span></button>
-        <p class="gift-hint">{{ showGift() ? 'Một chút yêu thương, gửi trọn tấm lòng' : 'Chạm nhẹ để gửi yêu thương' }}</p>
+        <button class="gift-box" type="button" (click)="showGift.set(!showGift())" [class.unwrapped]="showGift()" [attr.aria-expanded]="showGift()" aria-controls="gift-panel" [attr.aria-label]="showGift() ? 'Đóng hộp mừng cưới' : 'Mở hộp mừng cưới'">
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+              <linearGradient id="gift-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dccd" /><stop offset="1" stop-color="#cdb8a4" /></linearGradient>
+              <linearGradient id="gift-ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d776a" /><stop offset=".45" stop-color="#ab9485" /><stop offset="1" stop-color="#786457" /></linearGradient>
+            </defs>
+            <ellipse cx="90" cy="165" rx="64" ry="6" fill="#6b5546" opacity=".16" />
+            <path d="M34 84h112v74q0 5-5 5H39q-5 0-5-5z" fill="url(#gift-base)" /><path d="M34 84h112v9H34z" fill="#6b5546" opacity=".14" /><path d="M80 84h20v79H80z" fill="url(#gift-ribbon)" />
+            <g class="gift-lid">
+              <path d="M30 62h120q4 0 4 4v18q0 4-4 4H30q-4 0-4-4V66q0-4 4-4z" fill="#f1e6da" /><path d="M26 82h128v2q0 4-4 4H30q-4 0-4-4z" fill="#6b5546" opacity=".13" /><path d="M80 62h20v26H80z" fill="url(#gift-ribbon)" />
+              <path d="M86 58C72 66 60 76 56 86l10-3 5 8c5-12 12-22 21-30zM94 58c14 8 26 18 30 28l-10-3-5 8c-5-12-12-22-21-30z" fill="#8d776a" />
+              <path d="M88 56C70 26 40 24 38 42c-2 16 28 20 50 14zM92 56c18-30 48-32 50-14 2 16-28 20-50 14z" fill="#a38c7d" /><path d="M86 54C72 38 52 34 48 43c-2 8 18 12 38 11zM94 54c14-16 34-20 38-11 2 8-18 12-38 11z" fill="#7d695c" />
+              <path d="M82 47q8-4 16 0 3 8 0 16-8 4-16 0-3-8 0-16z" fill="#b49e8f" />
+            </g>
+          </svg>
+        </button>
+        <p class="note">{{ showGift() ? 'Một chút yêu thương, gửi trọn tấm lòng' : 'Chạm nhẹ để gửi yêu thương' }}</p>
         @if (showGift()) {
           <div class="gift-panel" id="gift-panel">
             <div class="gift-tabs" role="group" aria-label="Người nhận quà"><button type="button" [class.active]="giftTab()==='groom'" [attr.aria-pressed]="giftTab()==='groom'" (click)="giftTab.set('groom')">Chú rể</button><button type="button" [class.active]="giftTab()==='bride'" [attr.aria-pressed]="giftTab()==='bride'" (click)="giftTab.set('bride')">Cô dâu</button></div>
             <h3>{{ giftTab() === 'groom' ? w.groom : w.bride }}</h3>
-            @if ((giftTab()==='groom' ? w.giftQrGroom : w.giftQrBride); as qr) { <img [src]="qr" alt="Mã QR mừng cưới" class="gift-qr" width="200" height="200" /> } @else { <div class="qr-placeholder"><span aria-hidden="true">♡</span><p>Thông tin mừng cưới<br>sẽ được cập nhật sau.</p></div> }
+            @if ((giftTab()==='groom' ? w.giftQrGroom : w.giftQrBride); as qr) { <img [src]="qr" alt="Mã QR mừng cưới" class="gift-qr" width="200" height="200" /> } @else { <div class="qr-placeholder"><app-icon name="heart" /><p>Thông tin mừng cưới<br>sẽ được cập nhật sau.</p></div> }
           </div>
         }
       </section>
 
       <footer class="footer" appReveal>
-        <img src="assets/botanical-spray.webp" class="footer-flowers" alt="" loading="lazy" width="200" height="300" />
+        <img src="assets/spray-soft.webp" class="footer-flowers" alt="" loading="lazy" width="420" height="630" />
         <p class="footer-script">Thank you!</p>
-        <p>Sự hiện diện của bạn là món quà<br>quý giá nhất trong ngày vui của chúng mình.</p>
-        <div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
-        <h2>{{ w.groom }} <span>&</span> {{ w.bride }}</h2><p class="footer-date">{{ w.day }} . {{ w.month }} . {{ w.year }}</p>
-        <small>TRÂN TRỌNG ĐÓN CHỜ ♡</small>
+        <p class="note">Sự hiện diện của bạn là món quà quý giá nhất trong ngày vui của chúng mình.</p>
+        <div class="ornament" aria-hidden="true"><span></span><app-icon name="sprig" /><span></span></div>
+        <h2>{{ w.groom }} <span>&</span> {{ w.bride }}</h2>
+        <p class="footer-date">{{ w.day }} . {{ w.month }} . {{ w.year }}</p>
       </footer>
-      <nav class="floating-nav" aria-label="Truy cập nhanh"><a [href]="sectionLink('home')" aria-label="Về đầu thiệp">↑</a><a [href]="sectionLink('album')" aria-label="Xem album">▧</a><a [href]="sectionLink('rsvp')" aria-label="Xác nhận tham dự">♡</a>@if (w.musicUrl) { <button type="button" (click)="toggleMusic()" [class.playing]="musicPlaying()" [attr.aria-pressed]="musicPlaying()" [attr.aria-label]="musicPlaying() ? 'Tắt nhạc' : 'Bật nhạc'">♫</button> }</nav>
+
+      <nav class="floating-nav" aria-label="Truy cập nhanh"><a [href]="sectionLink('home')" aria-label="Về đầu thiệp"><app-icon name="up" /></a><a [href]="sectionLink('album')" aria-label="Xem album"><app-icon name="photo" /></a><a [href]="sectionLink('rsvp')" aria-label="Xác nhận tham dự"><app-icon name="letter" /></a>@if (w.musicUrl) { <button type="button" (click)="toggleMusic()" [class.playing]="musicPlaying()" [attr.aria-pressed]="musicPlaying()" [attr.aria-label]="musicPlaying() ? 'Tắt nhạc' : 'Bật nhạc'"><app-icon name="music" /></button> }</nav>
       @if (musicError()) { <p class="music-error" role="status">{{ musicError() }}</p> }
     </main>
   }
   <dialog #lightboxDialog class="lightbox" (click)="onDialogClick($event)" (cancel)="closePhoto()" aria-label="Album ảnh cưới phóng to">
     <div class="lightbox-content" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
-      <button class="lightbox-close" type="button" (click)="closePhoto()" aria-label="Đóng ảnh">×</button>
-      <img [src]="w.photos[activePhoto()]" [alt]="'Ảnh cưới minh họa ' + (activePhoto()+1)" width="1024" height="1536" />
-      <button type="button" class="lightbox-prev" (click)="selectPhoto(activePhoto()-1)" aria-label="Ảnh trước">‹</button>
-      <button type="button" class="lightbox-next" (click)="selectPhoto(activePhoto()+1)" aria-label="Ảnh tiếp theo">›</button>
-      <p>{{ activePhoto()+1 }} / {{ w.photos.length }} <span>Ảnh minh họa · Vuốt hoặc dùng phím ← →</span></p>
+      <button class="lightbox-close" type="button" (click)="closePhoto()" aria-label="Đóng ảnh"><app-icon name="close" /></button>
+      <img [src]="w.photos[activePhoto()].src" [alt]="w.photos[activePhoto()].alt" />
+      <button type="button" class="lightbox-prev" (click)="selectPhoto(activePhoto()-1)" aria-label="Ảnh trước"><app-icon name="left" /></button>
+      <button type="button" class="lightbox-next" (click)="selectPhoto(activePhoto()+1)" aria-label="Ảnh tiếp theo"><app-icon name="right" /></button>
+      <p>{{ activePhoto()+1 }} / {{ w.photos.length }}</p>
     </div>
   </dialog>
 </div>
