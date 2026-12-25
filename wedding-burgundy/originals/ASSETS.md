@@ -8,6 +8,28 @@ Created on 2026-10-19 with the built-in ImageGen tool. All people depicted are f
 - `paper-grain.svg`: locally authored procedural paper grain; no third-party source assets.
 - The original `couple.svg`, `photo-2.svg`, `photo-3.svg` remain available but are not used by the redesigned page.
 
+## Watercolor garden theme (2026-12-24)
+
+The page now uses these files. No third-party assets; nothing here comes from a new AI image run.
+
+In `public/assets/decor/`:
+
+- `branch-*` (cover foliage), `leaf-*`, `bud-*` and `bloom-*` (growing vine; flowers also on the cover), `meadow` (last section), `mask-photo` and `mask-wash` (watercolor edges used as CSS masks): drawn procedurally on canvas for this project.
+
+In `public/assets/photos/` (one file per slot, so some demo files are identical copies):
+
+- `couple`: `wedding-portrait.webp` with only the burgundy flowers recolored.
+- `hero`, `album-01`: `wedding-garden.webp` with only the burgundy flowers recolored.
+- `album-02`, `album-03`, `album-05`, `album-04`, `album-06`: crops of those two photos.
+
+`wax-seal.webp`, `branch-long.webp`, `branch-short.webp`, `paper.webp` (drawn the same way), `spray-soft.webp` (`botanical-spray.webp` recolored to dusty rose) and `band.webp` (crop) were used by previous designs.
+
+The other files in this `originals/` folder are kept as originals and are not published with the site.
+
+## Background music
+
+`public/assets/music.mp3`: Pachelbel, Canon in D (arr. Frank Hudson), United States Air Force Band, Strolling Strings, 2004. Public domain, no attribution required. Source: https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3 . Trimmed, softened, faded in and out, re-encoded to 96 kbps.
+
 ## Final prompts
 
 ### Wedding portrait — generate

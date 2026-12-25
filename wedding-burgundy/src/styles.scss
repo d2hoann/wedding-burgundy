@@ -1,19 +1,57 @@
+// Màu và font của cả thiệp. Đổi tông màu ở đây.
 :root {
-  font-family: 'Montserrat', sans-serif;
-  color: #5a2630;
-  background: #e8ded0;
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
+  --page: 520px;       // bề rộng tối đa của thiệp: máy tính cũng xem như điện thoại, thiệp nằm giữa màn hình
+  --vw: min(1vw, var(--page) / 100); // 1% bề rộng thiệp; dùng thay cho đơn vị vw
+  --desk: #e9dfca;     // nền hai bên thiệp trên màn hình rộng
+  --paper: #f8f2e4;    // nền giấy
+  --moss: #394021;     // xanh rêu đậm: tiêu đề, mảng màu, nút
+  --leaf: #747a42;     // xanh lá nhạt hơn: đường kẻ, chữ "&"
+  --text: #30331f;     // chữ thường
+  --muted: #5e6146;    // chữ phụ
+  --clay: #a2573b;     // đất nung: điểm nhấn nhỏ
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', sans-serif;
+  --script: 'Great Vibes', cursive;
+  --soft: cubic-bezier(.25, .5, .3, 1); // nhịp hiện chữ: êm, không nảy
+  --edge: max(22px, 7 * var(--vw)); // lề trang
+  --gap: 150px;        // khoảng thở giữa hai phần, cũng là chỗ cành lá vắt ngang
+  font: 500 20px/1.5 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: radial-gradient(ellipse at top, #f4ede3, #e5d8c8); }
-body.photo-open { overflow: hidden; }
-button, input, textarea, select { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
-a { color: inherit; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+@media (min-width: 521px) { body { background: var(--desk); } }
+body.locked { overflow: hidden; }
+button { font: inherit; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button, a { color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid #be9a64; outline-offset: 5px; }
-::selection { background: #742337; color: #fff7e9; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h1, h2, h3, p { margin: 0; }
+p { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+::selection { background: var(--moss); color: var(--paper); }
+
+.title { font: 500 42px/1.04 var(--serif); letter-spacing: -.015em; font-variant-numeric: lining-nums; color: var(--moss); text-wrap: balance; }
+.label { font: 500 13px/1.6 var(--sans); color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border: 1px solid var(--moss); border-radius: 40px; background: var(--moss); color: var(--paper); font: 500 14px var(--sans); text-decoration: none; transition: background-color .25s, color .25s; }
+.button:hover, .button.quiet { background: transparent; color: var(--moss); }
+.button.quiet:hover { background: var(--moss); color: var(--paper); }
+
+// Mảng màu nước: đặt màu bằng background-color, mép loang lấy từ mask.
+.wash { background-color: var(--moss); -webkit-mask: url('/assets/decor/mask-wash.webp') center / 100% 100% no-repeat; mask: url('/assets/decor/mask-wash.webp') center / 100% 100% no-repeat; }
+
+// Chữ và ảnh hiện lên thật nhẹ khi cuộn tới (appReveal), dòng sau nối dòng trước; không có JavaScript vẫn thấy đủ.
+.reveal-ready { opacity: 0; translate: 0 12px; transition: opacity 1.9s var(--soft), translate 1.9s var(--soft); }
+.reveal-ready ~ .reveal-ready { transition-delay: .22s; }
+.reveal-ready ~ .reveal-ready ~ .reveal-ready { transition-delay: .44s; }
+.reveal-ready.is-visible { opacity: 1; translate: none; }
+@keyframes appear-soft { from { opacity: 0; translate: 0 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
