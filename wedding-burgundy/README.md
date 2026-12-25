@@ -55,10 +55,25 @@ Thêm hoặc bớt ảnh album: thêm hoặc xóa một dòng `photo(...)` trong
 
 Chép đè `public/assets/music.mp3` (nên dưới 4 MB, MP3 96–128 kbps để điện thoại tải nhanh). Không muốn có nhạc thì để trống `musicUrl` trong `src/app/wedding-data.ts`.
 
+## Ảnh hiện khi gửi link
+
+Messenger, Zalo, Facebook hiện `public/assets/share.jpg` (1200 × 630) khi khách nhận link. Tên và ngày nằm sẵn trong ảnh nên đổi tên, ngày hoặc tên miền thì:
+
+1. Sửa chữ trong `originals/share-image.html`.
+2. Chụp lại (PowerShell, đứng ở thư mục dự án):
+
+   ```powershell
+   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD\public\assets\share.jpg" "$PWD\originals\share-image.html"
+   ```
+
+3. Sửa các thẻ `og:` trong `src/index.html`.
+
+Các ứng dụng nhớ khung xem trước cũ. Sau khi đăng bản mới, vào https://developers.facebook.com/tools/debug/ dán link rồi bấm Scrape Again; Zalo thì dùng https://developers.zalo.me/tools/debug-sharing.
+
 ## Chỉnh nội dung
 
 - `src/app/wedding-data.ts`: tên, gia đình, ngày giờ, địa điểm, bản đồ, màu trang phục, QR mừng cưới, nhạc. Ngày cưới chỉ sửa ở `weddingISO`; thứ, âm lịch, tuần cưới và đếm ngược tự tính theo.
-- `src/index.html`: tiêu đề và mô tả hiện khi gửi link; sửa tay khi đổi tên cô dâu chú rể.
+- `src/index.html`: tiêu đề và khung xem trước khi gửi link; sửa tay khi đổi tên cô dâu chú rể.
 - `src/styles.scss`: màu, font và bề rộng thiệp (`--page`) nằm ở `:root` đầu file. Cỡ co giãn theo bề rộng thì dùng `var(--vw)`, đừng dùng `vw`, vì `vw` tính theo màn hình chứ không theo thiệp. Màu của lá và hoa nằm sẵn trong ảnh ở `decor/`.
 - `src/app/app.component.html`: thứ tự các phần; `data-vine="left|right"` là bên cành lá chạy qua.
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Ảnh hiện ra khi gửi link thiệp (1200 x 630). Đổi tên, ngày ở đây rồi chụp lại, xem README phần "Ảnh hiện khi gửi link". -->
+<html lang="vi"><head><meta charset="utf-8"><title>Ảnh gửi link</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* Chữ nằm gọn trong ô vuông giữa ảnh, vì có ứng dụng cắt ảnh thành hình vuông. */
+  body { position: relative; display: grid; place-content: center; width: 1200px; height: 630px; margin: 0; overflow: hidden; text-align: center; font: 500 40px/1.3 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: #30331f; background: #f8f2e4; }
+  p { margin: 0; }
+  .to { font-style: italic; color: #5e6146; }
+  h1 { margin: 22px 0 34px; font: 500 128px/.98 'Cormorant Garamond', serif; letter-spacing: -.02em; color: #394021; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 i { font: .8em/.8 'Great Vibes', cursive; color: #747a42; }
+  /* Lá và hoa giống bìa thiệp: vẽ cho góc trái dưới, ba góc kia lật lại. */
+  div { position: absolute; width: 0; height: 0; --unit: 330px; }
+  .bl { left: -14px; bottom: -14px; }
+  .br { right: -14px; bottom: -14px; transform: scaleX(-1); }
+  .tl { left: -14px; top: -14px; transform: scaleY(-1); --unit: 290px; }
+  .tr { right: -14px; top: -14px; transform: scale(-1); --unit: 290px; }
+  img { position: absolute; bottom: 0; left: calc(var(--root, .07) * var(--unit) * var(--s) * -1); width: calc(var(--unit) * var(--s)); transform-origin: calc(var(--root, .07) * 100%) 100%; transform: rotate(var(--a)); }
+  .dark { --root: .23; }
+  .fern { --root: .115; }
+  .flower { left: calc(var(--unit) * (var(--x) - var(--s) / 2)); bottom: calc(var(--unit) * (var(--y) - var(--s) / 2)); transform: none; }
+</style></head><body>
+<div class="bl">
+  <img class="fern" src="../public/assets/decor/branch-fern.webp" style="--s:.92;--a:-34deg"><img src="../public/assets/decor/branch-olive.webp" style="--s:1;--a:6deg"><img class="dark" src="../public/assets/decor/branch-dark.webp" style="--s:.98;--a:24deg"><img src="../public/assets/decor/branch-euca.webp" style="--s:.8;--a:46deg">
+  <img class="flower" src="../public/assets/decor/bloom-2.webp" style="--s:.17;--x:.5;--y:.4"><img class="flower" src="../public/assets/decor/bloom-3.webp" style="--s:.28;--x:.15;--y:.43"><img class="flower" src="../public/assets/decor/bloom-4.webp" style="--s:.36;--x:.33;--y:.25">
+</div>
+<div class="br">
+  <img src="../public/assets/decor/branch-olive.webp" style="--s:1.02;--a:-32deg"><img src="../public/assets/decor/branch-euca.webp" style="--s:1.04;--a:-4deg"><img class="fern" src="../public/assets/decor/branch-fern.webp" style="--s:.84;--a:26deg"><img class="dark" src="../public/assets/decor/branch-dark.webp" style="--s:.86;--a:44deg">
+  <img class="flower" src="../public/assets/decor/bloom-2.webp" style="--s:.15;--x:.42;--y:.33"><img class="flower" src="../public/assets/decor/bloom-1.webp" style="--s:.27;--x:.24;--y:.2">
+</div>
+<div class="tl">
+  <img src="../public/assets/decor/branch-euca.webp" style="--s:.86;--a:-30deg"><img class="dark" src="../public/assets/decor/branch-dark.webp" style="--s:.92;--a:-2deg"><img src="../public/assets/decor/branch-olive.webp" style="--s:.9;--a:32deg">
+  <img class="flower" src="../public/assets/decor/bloom-2.webp" style="--s:.18;--x:.27;--y:.3">
+</div>
+<div class="tr">
+  <img class="dark" src="../public/assets/decor/branch-dark.webp" style="--s:.84;--a:-34deg"><img src="../public/assets/decor/branch-olive.webp" style="--s:1.08;--a:0deg"><img class="fern" src="../public/assets/decor/branch-fern.webp" style="--s:.8;--a:34deg">
+  <img class="flower" src="../public/assets/decor/bloom-4.webp" style="--s:.23;--x:.44;--y:.18"><img class="flower" src="../public/assets/decor/bloom-1.webp" style="--s:.31;--x:.22;--y:.3">
+</div>
+<p class="to">Trân trọng kính mời</p>
+<h1><span>Trần Đức</span><span><i>&amp;</i> Đỗ Liên</span></h1>
+<p>Thứ Bảy, 23.01.2027</p>
+</body></html>
