@@ -1,30 +1,36 @@
-/** Chỉnh mọi thông tin thiệp tại đây. */
+/**
+ * Ảnh nằm trong public/assets/photos/.
+ * `focus` là điểm luôn giữ lại khi ảnh bị cắt cho vừa khung: 'ngang dọc', '50% 0%' là giữa mép trên.
+ * Mặt bị cắt mất đầu thì giảm số thứ hai, mất phần dưới thì tăng lên.
+ */
+const photo = (file: string, alt: string, focus = '50% 50%') => ({ src: `assets/photos/${file}`, alt, focus });
+
+/** Chỉnh mọi thông tin thiệp tại đây. Đổi tên cô dâu chú rể thì sửa thêm tiêu đề trong src/index.html. */
 export const WEDDING = {
   groom: 'Trần Đức',
   bride: 'Đỗ Liên',
-  groomFamily: { father: 'Ông Nguyễn Văn Minh', mother: 'Bà Trần Thị Hoa', address: 'Hà Nội' },
+  // Bố hoặc mẹ đã mất thì để '' (không hiện dòng đó), hoặc ghi 'Cố phụ Nguyễn Văn Minh', 'Cố mẫu ...'.
+  groomFamily: { father: '', mother: 'Bà Trần Thị Hoa', address: 'Hà Nội' },
   brideFamily: { father: 'Ông Lê Văn Bình', mother: 'Bà Phạm Thị Lan', address: 'Hà Nội' },
+  // Ngày và giờ làm lễ. Thứ, âm lịch, tuần cưới và đếm ngược đều tự tính từ dòng này.
   weddingISO: '2027-01-23T17:30:00+07:00',
-  dateLabel: 'THỨ BẢY · 23 THÁNG 01 NĂM 2027',
-  day: '23', month: '01', year: '2027',
-  ceremonyTime: '17:30', receptionTime: '18:00',
+  receptionTime: '18:00',
   venue: 'Trung tâm Tiệc cưới Tràng An',
   address: 'Hà Nội, Việt Nam (địa chỉ minh họa)',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=trung+tam+tiec+cuoi+Ha+Noi',
   // Ảnh minh họa, thay bằng ảnh cưới thật của hai bạn.
-  heroImage: 'assets/photo-garden.webp',
-  coverImage: 'assets/photo-studio.webp',
-  groomImage: 'assets/photo-groom.webp',
-  brideImage: 'assets/photo-bride.webp',
-  bandImage: 'assets/photo-hands.webp',
-  // Album xếp theo đúng thứ tự này: ảnh 1 và 4 là ảnh dọc lớn.
-  photos: [
-    { src: 'assets/photo-garden.webp', alt: 'Cô dâu chú rể dạo bước trong vườn hồng' },
-    { src: 'assets/photo-roses.webp', alt: 'Hoa hồng trắng trong vườn' },
-    { src: 'assets/photo-bouquet.webp', alt: 'Bó hoa cưới trên tay cô dâu' },
-    { src: 'assets/photo-studio.webp', alt: 'Cô dâu chú rể nhìn nhau mỉm cười' },
-    { src: 'assets/photo-hands.webp', alt: 'Hai bàn tay nắm lấy nhau' },
-    { src: 'assets/photo-steps.webp', alt: 'Tà váy cưới trên lối đi' }
+  photos: {
+    hero: photo('hero.webp', 'Cô dâu chú rể trong vườn hồng', '50% 14%'),
+    couple: photo('couple.webp', 'Cô dâu chú rể nhìn nhau mỉm cười', '50% 20%')
+  },
+  // Thêm bớt bao nhiêu ảnh cũng được, khối ảnh tự ghép lại.
+  album: [
+    photo('album-01.webp', 'Cô dâu chú rể dạo bước trong vườn hồng', '50% 25%'),
+    photo('album-02.webp', 'Hoa hồng trắng trong vườn', '50% 25%'),
+    photo('album-03.webp', 'Bó hoa cưới trên tay cô dâu', '50% 25%'),
+    photo('album-05.webp', 'Hai bàn tay nắm lấy nhau', '0% 50%'),
+    photo('album-06.webp', 'Tà váy cưới trên lối đi', '50% 25%'),
+    photo('album-04.webp', 'Cô dâu ngước nhìn, mỉm cười', '50% 25%')
   ],
   dressCode: [
     { name: 'Kem', hex: '#f3e9dc' },
@@ -33,16 +39,9 @@ export const WEDDING = {
     { name: 'Olive', hex: '#9f9a78' },
     { name: 'Nâu', hex: '#7d6a5f' }
   ],
-  // Sample schedule; update these times before sharing the invitation.
-  schedule: [
-    { time: '17:30', icon: 'arch', title: 'Đón khách', note: 'Những cái ôm và những lời chào thân thương' },
-    { time: '18:00', icon: 'dish', title: 'Khai tiệc', note: 'Cùng nhau mở đầu một buổi tối đáng nhớ' },
-    { time: '18:30', icon: 'rings', title: 'Nghi thức cưới', note: 'Khoảnh khắc chúng mình nói lời nguyện ước' },
-    { time: '19:00', icon: 'glasses', title: 'Nâng ly chúc mừng', note: 'Gửi lời chúc cho một hành trình mới' },
-    { time: '20:30', icon: 'bouquet', title: 'Lời cảm ơn', note: 'Mang theo yêu thương, hẹn ngày gặp lại' }
-  ],
-  // Đổi thành QR thật của hai người trước khi đăng thiệp.
+  // Đổi thành QR thật của hai người trước khi đăng thiệp, ví dụ 'assets/photos/qr-groom.png'.
   giftQrGroom: '',
   giftQrBride: '',
-  musicUrl: ''
+  // Đổi bài: chép đè public/assets/music.mp3. Để trống ('') thì không có nhạc và ẩn nút nhạc.
+  musicUrl: 'assets/music.mp3'
 } as const;
