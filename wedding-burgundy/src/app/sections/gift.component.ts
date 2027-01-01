@@ -50,7 +50,7 @@ import { WEDDING } from '../wedding-data';
         <div class="modal-body">
           @for (person of people; track person.role) {
             <figure class="qr-card">
-              <p class="person-title">{{ person.role }} - {{ person.accountName }}</p>
+              <p class="person-title"><span>{{ person.role }}</span>{{ person.accountName }}</p>
               <div class="qr-frame">
                 <img [src]="person.qr" [alt]="'Mã QR mừng cưới ' + person.name" width="220" height="220" />
               </div>
@@ -83,6 +83,8 @@ import { WEDDING } from '../wedding-data';
       background: transparent;
       cursor: pointer;
     }
+    .envelopes:focus, .envelopes:focus-visible { outline: none; }
+    .envelopes:focus-visible .hint { color: var(--moss); text-decoration: underline; text-underline-offset: 4px; }
     .envelope {
       position: relative;
       display: block;
@@ -213,9 +215,9 @@ import { WEDDING } from '../wedding-data';
     }
     .qr-card {
       margin: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      justify-items: center;
       text-align: center;
       min-width: 0;
     }
@@ -224,15 +226,22 @@ import { WEDDING } from '../wedding-data';
       font: 600 clamp(11.5px, 3 * var(--vw), 13px)/1.35 'Be Vietnam Pro', var(--sans);
       color: var(--moss);
     }
+    .person-title span {
+      display: block;
+      font-weight: 500;
+      font-size: .88em;
+      color: var(--muted);
+    }
     .qr-frame {
-      width: min(176px, 100%);
-      aspect-ratio: 1;
+      width: clamp(132px, 36 * var(--vw), 172px);
+      height: clamp(132px, 36 * var(--vw), 172px);
       padding: 10px;
       border-radius: 14px;
       background: #fff;
       box-shadow: 0 6px 20px #2f35241a;
+      overflow: hidden;
     }
-    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     figcaption {
       margin-top: 12px;
       display: grid;
