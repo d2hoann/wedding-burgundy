@@ -84,14 +84,14 @@ function venueDetails(venue: WeddingVenue) {
     .fine-rule app-icon { width: 14px; height: 14px; }
     .fine-rule::before, .fine-rule::after { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .24; }
     .venue + .venue { margin-top: 18px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--home-accent) 24%, transparent); }
-    address { font: 500 19px/1.25 var(--serif); overflow-wrap: anywhere; }
-    address strong { display: block; margin-bottom: 4px; font-weight: 600; color: var(--home-accent); text-wrap: balance; }
-    address app-icon { display: inline-block; width: 16px; height: 16px; margin-right: 4px; vertical-align: -.1em; }
-    .event { margin-top: 14px; }
-    h4 { margin: 0; font: 600 22px/1.2 var(--serif); color: var(--moss); }
-    time { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; margin-top: 4px; font-size: 18px; line-height: 1.3; }
-    time b { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
-    .lunar { margin-top: 2px; font: italic 16px/1.3 var(--serif); color: var(--muted); }
+    address { font: 400 14px/1.55 'Be Vietnam Pro', var(--sans); color: var(--muted); overflow-wrap: anywhere; }
+    address strong { display: block; margin-bottom: 5px; font-weight: 500; font-size: 15px; color: color-mix(in srgb, var(--home-accent) 86%, var(--paper)); text-wrap: balance; }
+    address app-icon { display: inline-block; width: 15px; height: 15px; margin-right: 5px; vertical-align: -.15em; }
+    .event { margin-top: 16px; }
+    h4 { margin: 0; font: 400 19px/1.3 var(--display); color: color-mix(in srgb, var(--moss) 86%, var(--paper)); }
+    time { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; margin-top: 6px; font: 400 14px/1.4 'Be Vietnam Pro', var(--sans); color: var(--muted); }
+    time b { font-weight: 500; color: color-mix(in srgb, var(--home-accent) 86%, var(--paper)); font-variant-numeric: lining-nums tabular-nums; }
+    .lunar { margin-top: 4px; font: italic 500 14.5px/1.35 var(--serif); color: var(--muted); }
     .button { min-height: 44px; max-width: 100%; margin-top: 12px; padding-inline: 15px; border-color: var(--home-accent); }
     .button:hover { background: var(--home-accent); }
     .connection { display: grid; justify-items: center; gap: 7px; padding: 10px 0; color: var(--leaf); }
@@ -102,7 +102,18 @@ function venueDetails(venue: WeddingVenue) {
 })
 export class FamilyLocationsComponent {
   readonly homes = [
-    { id: 'groom-home', side: 'Nhà trai', name: WEDDING.groom, venues: [venueDetails(WEDDING.schedule.groomMeal), venueDetails(WEDDING.schedule.groomCeremony)] },
+    {
+      id: 'groom-home',
+      side: 'Nhà trai',
+      name: WEDDING.groom,
+      venues: [{
+        ...venueDetails(WEDDING.schedule.groomCeremony),
+        events: [
+          ...venueDetails(WEDDING.schedule.groomMeal).events,
+          ...venueDetails(WEDDING.schedule.groomCeremony).events
+        ]
+      }]
+    },
     { id: 'bride-home', side: 'Nhà gái', name: WEDDING.bride, venues: [venueDetails(WEDDING.schedule.brideHome)] }
   ];
 }

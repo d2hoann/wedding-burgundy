@@ -38,7 +38,7 @@ export const WEDDING = {
       ]
     },
     groomMeal: {
-      name: 'Nhà văn hóa thôn Tây Phụng Phượng',
+      name: 'Nhà văn hóa thôn Tây Phụng Thượng',
       address: 'Xã Phúc Thọ - Hà Nội',
       events: [
         { title: 'Bữa cơm thân mật', startISO: '2027-01-17T08:30:00+07:00', lunarText: january17Lunar }
