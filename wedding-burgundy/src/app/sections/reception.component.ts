@@ -43,7 +43,7 @@ const BLOOMS = [['bloom-2', .15, -.13, .01], ['bloom-1', .17, .13, .005], ['bloo
           </div>
         </div>
         <div class="links" appReveal>
-          <a class="button quiet" [href]="calendarUrl" target="_blank" rel="noopener noreferrer">Thêm lễ Thành Hôn vào lịch</a>
+          <a class="button quiet" [href]="calendarUrl" target="_blank" rel="noopener noreferrer">Thêm ngày cưới vào lịch</a>
         </div>
       </div>
     </section>

@@ -75,5 +75,7 @@ export const WEDDING = {
   giftQrGroom: '',
   giftQrBride: '',
   // Đổi bài: chép đè public/assets/music.mp3. Để trống ('') thì không có nhạc và ẩn nút nhạc.
-  musicUrl: 'assets/music.mp3'
+  musicUrl: 'assets/music.mp3',
+  // Link Web App của Google Apps Script nhận xác nhận tham dự (RSVP).
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwnYJUxNwQdwKkj300LApDquIS-Nx90UO2t0VTZPIVIJUA7NetU28oDyA-7QmgfNV8xUw/exec'
 } as const;

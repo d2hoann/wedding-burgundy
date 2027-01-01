@@ -2,12 +2,12 @@ import { Component, OnDestroy, signal } from '@angular/core';
 import { AlbumComponent } from './sections/album.component';
 import { CeremonyComponent } from './sections/ceremony.component';
 import { CoverComponent } from './sections/cover.component';
-import { DressCodeComponent } from './sections/dress-code.component';
 import { FamilyLocationsComponent } from './sections/family-locations.component';
 import { FooterComponent } from './sections/footer.component';
 import { GiftComponent } from './sections/gift.component';
 import { HeroComponent } from './sections/hero.component';
 import { ReceptionComponent } from './sections/reception.component';
+import { RsvpComponent } from './sections/rsvp.component';
 import { startAutoScroll } from './shared/auto-scroll';
 import { IconComponent } from './shared/icon.component';
 import { sectionLink } from './shared/page-url';
@@ -20,8 +20,8 @@ import { WEDDING } from './wedding-data';
   selector: 'app-root',
   standalone: true,
   imports: [
-    AlbumComponent, CeremonyComponent, CoverComponent, DressCodeComponent, FooterComponent, GiftComponent,
-    FamilyLocationsComponent, HeroComponent, IconComponent, PetalsComponent, ReceptionComponent, VineComponent
+    AlbumComponent, CeremonyComponent, CoverComponent, FooterComponent, GiftComponent,
+    FamilyLocationsComponent, HeroComponent, IconComponent, PetalsComponent, ReceptionComponent, RsvpComponent, VineComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
