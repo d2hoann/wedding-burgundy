@@ -32,6 +32,7 @@ export const WEDDING = {
     brideHome: {
       name: 'Tư gia nhà gái',
       address: 'Số nhà 15 - Thôn Hiệp Thuận 3 - Xã Hát Môn - Hà Nội',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=21.0701313,105.6249210',
       events: [
         { title: 'Bữa cơm thân mật', startISO: '2027-01-16T14:00:00+07:00', lunarText: 'Tức ngày 09 tháng 12 năm Bính Ngọ' },
         { title: 'Lễ Vu Quy', startISO: '2027-01-17T13:30:00+07:00', lunarText: january17Lunar }

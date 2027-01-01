@@ -31,8 +31,15 @@ function venueDetails(venue: WeddingVenue) {
             @for (venue of home.venues; track venue.name) {
               <div class="venue">
                 <address appReveal>
-                  <strong><app-icon name="pin" />{{ venue.name }}</strong>
-                  <span>{{ venue.address }}</span>
+                  @if (venue.mapUrl) {
+                    <a class="address-link" [href]="venue.mapUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Mở bản đồ: ' + venue.name">
+                      <strong><app-icon name="pin" />{{ venue.name }}</strong>
+                      <span>{{ venue.address }}</span>
+                    </a>
+                  } @else {
+                    <strong><app-icon name="pin" />{{ venue.name }}</strong>
+                    <span>{{ venue.address }}</span>
+                  }
                 </address>
                 @for (event of venue.events; track event.startISO) {
                   <div class="event" appReveal>
@@ -85,6 +92,8 @@ function venueDetails(venue: WeddingVenue) {
     .fine-rule::before, .fine-rule::after { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .24; }
     .venue + .venue { margin-top: 18px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--home-accent) 24%, transparent); }
     address { font: 400 14px/1.55 'Be Vietnam Pro', var(--sans); color: var(--muted); overflow-wrap: anywhere; }
+    .address-link { display: block; text-decoration: none; color: inherit; }
+    .address-link:hover strong { text-decoration: underline; text-underline-offset: 4px; }
     address strong { display: block; margin-bottom: 5px; font-weight: 500; font-size: 15px; color: color-mix(in srgb, var(--home-accent) 86%, var(--paper)); text-wrap: balance; }
     address app-icon { display: inline-block; width: 15px; height: 15px; margin-right: 5px; vertical-align: -.15em; }
     .event { margin-top: 16px; }
