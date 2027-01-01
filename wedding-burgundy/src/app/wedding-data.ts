@@ -62,7 +62,15 @@ export const WEDDING = {
     photo('couple-studio-full.jpg', 'Ảnh cưới toàn thân của cô dâu chú rể trong studio', '50% 10%'),
     photo('couple-garden-handhold.jpg', 'Cô dâu cúi nhìn và nắm tay chú rể trong khu vườn', '50% 10%', 'square'),
     photo('couple-studio-handkiss.jpg', 'Chú rể hôn tay cô dâu trong studio'),
-    photo('couple-garden-veil.jpg', 'Chú rể nâng khăn voan cho cô dâu trong khu vườn')
+    photo('couple-garden-veil.jpg', 'Chú rể nâng khăn voan cho cô dâu trong khu vườn'),
+    photo('couple-aodai-look.jpg', 'Cô dâu chú rể mặc áo dài trắng nhìn nhau tình tứ', '50% 15%'),
+    photo('couple-aodai-sit.jpg', 'Cô dâu chú rể trong trang phục áo dài truyền thống', '50% 18%'),
+    photo('couple-aodai-fan.jpg', 'Khoảnh khắc vui vẻ của cô dâu chú rể bên chiếc quạt giấy', '50% 15%'),
+    photo('couple-aodai-stand.jpg', 'Cô dâu ngồi ghế bên chú rể trong tà áo dài trắng', '50% 15%'),
+    photo('couple-aodai-hand.jpg', 'Cô dâu chú rể nắm tay nhau trong trang phục áo dài', '50% 15%'),
+    photo('couple-aodai-portrait.jpg', 'Chân dung cô dâu chú rể mặc áo dài trắng', '50% 15%'),
+    photo('bride-aodai-portrait.jpg', 'Chân dung cô dâu dịu dàng trong tà áo dài trắng', '50% 15%'),
+    photo('groom-suit-cuff.jpg', 'Chú rể chỉnh tay áo vest đen lịch lãm', '50% 12%')
   ],
   dressCode: [
     { name: 'Kem', hex: '#f3e9dc' },

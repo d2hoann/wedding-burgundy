@@ -4,26 +4,55 @@ import { IconComponent } from '../shared/icon.component';
 import { RevealDirective } from '../shared/reveal.directive';
 import { WEDDING } from '../wedding-data';
 
-/** Album: các ảnh ghép khít thành một khối, chạm để xem phóng to. */
+/** Album: băng chuyền 3D lướt từng ảnh một, chạm ảnh giữa để phóng to. */
 @Component({
   selector: 'app-album',
   standalone: true,
   imports: [IconComponent, RevealDirective],
   template: `
     <section id="album" aria-labelledby="album-title">
-      <h2 class="title" id="album-title" appReveal>Chúng mình, <span>bên nhau</span></h2>
-      <div class="mosaic">
-        @for (column of columns; track $index) {
-          <div class="mosaic-column">
-            @for (item of column; track item.index) {
-              <button type="button" class="photo-reveal" [class.square]="item.photo.shape === 'square'" appReveal (click)="openPhoto($event, item.index)" [attr.aria-label]="'Phóng to: ' + item.photo.alt">
-                <span class="photo-edge"><img class="photo-image" [src]="item.photo.src" alt="" [style.object-position]="item.photo.focus" loading="lazy" /></span>
-              </button>
-            }
-          </div>
-        }
+      <h2 class="title" id="album-title" appReveal>Chúng mình, bên nhau</h2>
+
+      <div class="coverflow" appReveal (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+        <div class="stage">
+          @for (photo of photos; track photo.src; let i = $index) {
+            <button
+              type="button"
+              class="slide"
+              [class.is-active]="i === active()"
+              [style.transform]="cardTransform(i)"
+              [style.opacity]="cardOpacity(i)"
+              [style.z-index]="cardZ(i)"
+              (click)="onCardClick($event, i)"
+              [attr.aria-label]="i === active() ? 'Phóng to: ' + photo.alt : 'Xem ảnh ' + (i + 1)"
+            >
+              <img [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.focus" loading="lazy" />
+            </button>
+          }
+        </div>
+
+        <button type="button" class="nav prev" (click)="selectPhoto(active() - 1)" aria-label="Ảnh trước">
+          <app-icon name="left" />
+        </button>
+        <button type="button" class="nav next" (click)="selectPhoto(active() + 1)" aria-label="Ảnh tiếp theo">
+          <app-icon name="right" />
+        </button>
+
+        <div class="dots" role="tablist" aria-label="Chọn ảnh trong album">
+          @for (photo of photos; track photo.src; let i = $index) {
+            <button
+              type="button"
+              class="dot"
+              [class.is-active]="i === active()"
+              (click)="selectPhoto(i)"
+              [attr.aria-label]="'Ảnh ' + (i + 1)"
+              [attr.aria-selected]="i === active()"
+            ></button>
+          }
+        </div>
       </div>
     </section>
+
     <!-- dialog có sẵn: giữ focus, phím Escape và khóa nền. -->
     <dialog #lightbox class="lightbox" (click)="onDialogClick($event)" (cancel)="closePhoto()" aria-label="Album ảnh cưới phóng to">
       <div class="lightbox-content" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
@@ -36,14 +65,66 @@ import { WEDDING } from '../wedding-data';
     </dialog>
   `,
   styles: `
-    h2 span { display: block; }
-    .mosaic { --photo-gap: clamp(6px, 2 * var(--vw), 10px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--photo-gap); margin-top: 24px; }
-    .mosaic-column { display: grid; gap: var(--photo-gap); min-width: 0; }
-    .mosaic button { position: relative; width: 100%; min-width: 0; aspect-ratio: 599 / 898; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-    .mosaic .photo-edge { position: absolute; inset: 0; overflow: hidden; clip-path: none; border-radius: 7px; }
-    .mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .mosaic .square { aspect-ratio: 1; }
-    .mosaic .square img { object-fit: cover; }
+    section { text-align: center; }
+    .coverflow { position: relative; margin-top: 22px; user-select: none; }
+    .stage {
+      position: relative;
+      height: clamp(290px, 78 * var(--vw), 390px);
+      perspective: 1000px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(198px, 53 * var(--vw), 266px);
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 14px 32px #2f35242b;
+      cursor: pointer;
+      transition: transform .55s cubic-bezier(.22, .61, .36, 1), opacity .45s ease;
+    }
+    .slide.is-active { cursor: zoom-in; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .nav {
+      position: absolute;
+      top: calc(50% - 14px);
+      translate: 0 -50%;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #30331fb3;
+      color: var(--paper);
+      box-shadow: 0 4px 12px #00000026;
+      transition: background-color .2s, transform .2s;
+    }
+    .nav:hover { background: var(--moss); transform: scale(1.06); }
+    .nav.prev { left: 4px; }
+    .nav.next { right: 4px; }
+    .nav app-icon { width: 18px; height: 18px; }
+
+    .dots { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 16px; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--leaf) 35%, transparent);
+      transition: width .3s ease, background-color .3s ease;
+    }
+    .dot.is-active { width: 22px; background: var(--moss); }
+
     .lightbox { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; padding: 60px 16px 16px; background: #1d2417f7; color: var(--paper); }
     .lightbox[open] { display: grid; place-items: center; animation: fade .3s ease both; }
     .lightbox-content { position: relative; width: min(760px, 100%); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
@@ -58,8 +139,6 @@ import { WEDDING } from '../wedding-data';
 })
 export class AlbumComponent implements OnDestroy {
   readonly photos = WEDDING.album;
-  private readonly indexedPhotos = this.photos.map((photo, index) => ({ photo, index }));
-  readonly columns = [0, 1].map(column => this.indexedPhotos.filter(({ index }) => index % 2 === column));
   readonly active = signal(0);
   readonly lightboxOpen = signal(false);
   private readonly body = inject(DOCUMENT).body;
@@ -70,8 +149,46 @@ export class AlbumComponent implements OnDestroy {
 
   ngOnDestroy(): void { this.body.classList.remove('locked'); }
 
+  private relativeOffset(index: number): number {
+    const total = this.photos.length;
+    let diff = index - this.active();
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  cardTransform(index: number): string {
+    const diff = this.relativeOffset(index);
+    const abs = Math.abs(diff);
+    const x = diff * 54;
+    const z = -abs * 110;
+    const rot = Math.max(-30, Math.min(30, -diff * 20));
+    const scale = Math.max(0.68, 1 - abs * 0.15);
+    return `translate(-50%, -50%) translateX(${x}%) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+  }
+
+  cardOpacity(index: number): number {
+    const abs = Math.abs(this.relativeOffset(index));
+    if (abs === 0) return 1;
+    if (abs === 1) return 0.72;
+    if (abs === 2) return 0.36;
+    return 0;
+  }
+
+  cardZ(index: number): number {
+    return 10 - Math.abs(this.relativeOffset(index));
+  }
+
   selectPhoto(index: number): void {
     this.active.set((index + this.photos.length) % this.photos.length);
+  }
+
+  onCardClick(event: Event, index: number): void {
+    if (index === this.active()) {
+      this.openPhoto(event, index);
+    } else {
+      this.selectPhoto(index);
+    }
   }
 
   openPhoto(event: Event, index: number): void {

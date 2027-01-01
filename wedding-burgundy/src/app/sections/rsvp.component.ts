@@ -13,14 +13,16 @@ import { WEDDING } from '../wedding-data';
       <h2 class="title" id="rsvp-title" appReveal>Xác nhận tham dự</h2>
       <p class="intro" appReveal>Sự hiện diện của bạn là niềm vinh hạnh lớn nhất của chúng mình.</p>
 
-      @if (submitted()) {
-        <div class="card done" appReveal role="status">
+      @if (!open()) {
+        <button type="button" class="button toggle" appReveal (click)="open.set(true)" aria-controls="rsvp-panel">Xác nhận tham gia</button>
+      } @else if (submitted()) {
+        <div class="card done" id="rsvp-panel" role="status">
           <p class="done-title">{{ attending() === 'Sẽ tham dự' ? 'Cảm ơn bạn đã xác nhận!' : 'Cảm ơn bạn đã phản hồi!' }}</p>
           <p class="done-note">{{ attending() === 'Sẽ tham dự' ? 'Hẹn gặp bạn trong ngày vui của chúng mình nhé.' : 'Rất tiếc vì chưa thể đón bạn dịp này, hẹn gặp bạn dịp gần nhất!' }}</p>
           <button type="button" class="button quiet" (click)="reset()">Gửi lại phản hồi khác</button>
         </div>
       } @else {
-        <form class="card" appReveal (submit)="onSubmit($event)" novalidate>
+        <form class="card" id="rsvp-panel" (submit)="onSubmit($event)" novalidate>
           <label class="field">
             <span class="label">Tên của bạn</span>
             <input type="text" [value]="name()" (input)="name.set($any($event.target).value)" placeholder="Nhập họ tên của bạn" autocomplete="name" required />
@@ -85,6 +87,7 @@ import { WEDDING } from '../wedding-data';
   styles: `
     section { text-align: center; }
     .intro { margin: 13px auto 0; max-width: 22em; color: var(--muted); }
+    .toggle { margin-top: 20px; }
     .card {
       max-width: 390px;
       margin: 22px auto 0;
@@ -95,7 +98,9 @@ import { WEDDING } from '../wedding-data';
       text-align: left;
       display: grid;
       gap: 15px;
+      animation: unfold .6s var(--soft) both;
     }
+    @keyframes unfold { from { opacity: 0; transform: translateY(16px); } }
     .field { display: grid; gap: 6px; min-width: 0; }
     .label { font-size: 12px; letter-spacing: .04em; }
     .row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 10px; }
@@ -141,6 +146,7 @@ export class RsvpComponent {
   readonly sideOptions = ['Nhà trai', 'Nhà gái'] as const;
   readonly guestCounts = [1, 2, 3, 4, 5] as const;
 
+  readonly open = signal(false);
   readonly name = signal(GUEST_NAME);
   readonly attending = signal<string>('Sẽ tham dự');
   readonly guests = signal<number>(1);
