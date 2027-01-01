@@ -39,7 +39,7 @@ import { WEDDING } from '../wedding-data';
     </section>
 
     <dialog #giftModal class="gift-modal" (click)="onBackdropClick($event)" (cancel)="closeModal()" aria-labelledby="gift-modal-title">
-      <div class="modal-card">
+      <div class="modal-card" tabindex="-1">
         <div class="modal-head">
           <h3 id="gift-modal-title">HỘP QUÀ MỪNG</h3>
           <button type="button" class="close-btn" (click)="closeModal()" aria-label="Đóng hộp quà mừng">
@@ -151,27 +151,38 @@ import { WEDDING } from '../wedding-data';
     .gift-modal {
       width: min(560px, calc(100vw - 24px));
       max-width: 100%;
+      max-height: calc(100svh - 24px);
       margin: auto;
       padding: 0;
       border: 0;
       border-radius: 16px;
       background: transparent;
       box-shadow: 0 24px 60px #1f0a0d59;
-      overflow: visible;
+      overflow: hidden;
     }
     .gift-modal::backdrop { background: #1d151299; backdrop-filter: blur(2px); }
     .gift-modal[open] { animation: modal-in .32s var(--soft) both; }
     @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 
-    .modal-card { border-radius: 16px; overflow: hidden; background: var(--paper); color: var(--text); }
+    .modal-card {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100svh - 24px);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--text);
+      outline: none;
+    }
     .modal-head {
       position: relative;
-      padding: 18px 48px;
+      flex-shrink: 0;
+      padding: 16px 48px;
       background: var(--moss);
       color: var(--paper);
       text-align: center;
     }
-    .modal-head h3 { font: 600 18px/1.2 var(--display); letter-spacing: .06em; }
+    .modal-head h3 { font: 600 17px/1.2 var(--display); letter-spacing: .06em; }
     .close-btn {
       position: absolute;
       right: 12px;
@@ -188,6 +199,7 @@ import { WEDDING } from '../wedding-data';
       color: var(--paper);
       transition: background-color .2s;
     }
+    .close-btn:focus-visible { outline-offset: 2px; }
     .close-btn:hover { background: var(--text); }
     .close-btn app-icon { width: 16px; height: 16px; }
 
@@ -196,6 +208,8 @@ import { WEDDING } from '../wedding-data';
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       padding: 24px clamp(16px, 4vw, 28px) 28px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .qr-card {
       margin: 0;
@@ -203,10 +217,11 @@ import { WEDDING } from '../wedding-data';
       flex-direction: column;
       align-items: center;
       text-align: center;
+      min-width: 0;
     }
     .person-title {
       margin-bottom: 12px;
-      font: 600 13px/1.35 'Be Vietnam Pro', var(--sans);
+      font: 600 clamp(11.5px, 3 * var(--vw), 13px)/1.35 'Be Vietnam Pro', var(--sans);
       color: var(--moss);
     }
     .qr-frame {
@@ -222,7 +237,7 @@ import { WEDDING } from '../wedding-data';
       margin-top: 12px;
       display: grid;
       gap: 2px;
-      font: 400 12.5px/1.45 'Be Vietnam Pro', var(--sans);
+      font: 400 clamp(11.5px, 2.9 * var(--vw), 12.5px)/1.45 'Be Vietnam Pro', var(--sans);
       color: var(--muted);
     }
     .account-no { font-weight: 500; letter-spacing: .03em; color: var(--text); }
@@ -244,7 +259,10 @@ import { WEDDING } from '../wedding-data';
     .save-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     @media (max-width: 480px) {
-      .modal-body { grid-template-columns: 1fr; gap: 24px; }
+      .modal-body { gap: 12px; padding: 18px 12px 22px; }
+      .qr-frame { padding: 8px; border-radius: 12px; }
+      .person-title { margin-bottom: 8px; }
+      figcaption { margin-top: 10px; }
     }
   `
 })
