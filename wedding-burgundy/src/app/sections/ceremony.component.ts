@@ -26,7 +26,7 @@ const KNOT = [
             </div>
           }
         </div>
-        <p class="lead" appReveal>Trân trọng kính mời Quý khách đến dự bữa cơm thân mật chung vui cùng gia đình chúng tôi.</p>
+        <p class="lead" appReveal>Trân trọng kính mời Quý khách đến dự bữa cơm thân mật chung&nbsp;vui cùng gia đình chúng tôi.</p>
       </div>
       <div class="picture photo-reveal" appReveal>
         <div class="photo-edge"><img class="photo photo-image" [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.focus" loading="lazy" /></div>
@@ -41,12 +41,12 @@ const KNOT = [
   styles: `
     section { text-align: center; }
     .eyebrow { font: 500 clamp(12px, 3.2 * var(--vw), 15px)/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--moss); }
-    .hosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; line-height: 1.4; font-size: clamp(17px, 5 * var(--vw), 20px); }
-    .hosts > div { display: flex; flex-direction: column; min-width: 0; padding: 3px 8px; overflow-wrap: anywhere; }
+    .hosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; line-height: 1.45; font-size: clamp(14px, 4.1 * var(--vw), 19px); }
+    .hosts > div { display: flex; flex-direction: column; min-width: 0; padding: 3px clamp(4px, 1.5 * var(--vw), 10px); overflow-wrap: anywhere; }
     .hosts .label { padding-bottom: 7px; text-transform: uppercase; letter-spacing: .09em; font-size: 11px; }
     .hosts > div + div { border-left: 1px solid color-mix(in srgb, var(--leaf) 55%, transparent); }
-    .person { margin-top: auto; padding-top: 8px; color: var(--muted); font-style: italic; }
-    .lead { margin-top: 26px; font-style: italic; color: var(--muted); }
+    .person { margin-top: auto; padding-top: 8px; color: var(--muted); font-style: italic; font-size: clamp(13.5px, 3.9 * var(--vw), 18px); white-space: nowrap; }
+    .lead { max-width: 24em; margin: 26px auto 0; font-size: clamp(15px, 4.4 * var(--vw), 19px); font-style: italic; color: var(--muted); }
     .picture { position: relative; max-width: 360px; margin: 20px auto 0; --knot: clamp(60px, 18 * var(--vw), 94px); }
     .photo-edge { overflow: hidden; }
     .photo { width: 100%; aspect-ratio: 599 / 898; object-fit: contain; }
