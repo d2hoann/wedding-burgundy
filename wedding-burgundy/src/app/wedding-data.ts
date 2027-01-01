@@ -48,6 +48,7 @@ export const WEDDING = {
     groomCeremony: {
       name: 'Nhà văn hóa thôn Tây Phụng Thượng',
       address: 'Xã Phúc Thọ - Hà Nội',
+      mapUrl: 'https://www.google.com/maps/place/3HXJ%2BF4J+Nh%C3%A0+v%C4%83n+h%C3%B3a+th%C3%B4n+3+Ph%E1%BB%A5ng+Th%C6%B0%E1%BB%A3ng,+Ph%C3%BAc+Th%E1%BB%8D,+H%C3%A0+N%E1%BB%99i/data=!4m2!3m1!1s0x313459004d3b640f:0x27d8a85d85e109f7',
       events: [
         { title: 'Lễ Thành Hôn', startISO: '2027-01-17T14:30:00+07:00', lunarText: january17Lunar }
       ]
@@ -81,8 +82,8 @@ export const WEDDING = {
     { name: 'Nâu', hex: '#7d6a5f' }
   ],
   // Đổi thành QR thật của hai người trước khi đăng thiệp, ví dụ 'assets/photos/qr-groom.png'.
-  giftQrGroom: '',
-  giftQrBride: '',
+  giftQrGroom: 'assets/photos/qr-groom.png',
+  giftQrBride: 'assets/photos/qr-bride.png',
   // Đổi bài: chép đè public/assets/music.mp3. Để trống ('') thì không có nhạc và ẩn nút nhạc.
   musicUrl: 'assets/music.mp3',
   // Link Web App của Google Apps Script nhận xác nhận tham dự (RSVP).
