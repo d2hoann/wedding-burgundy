@@ -2,18 +2,22 @@
 :host { display: block; max-width: var(--page); min-height: 100vh; margin: 0 auto; background: var(--paper); box-shadow: 0 0 60px #5b4a2a2e; }
 .invitation { position: relative; isolation: isolate; overflow: clip; }
 .invitation > * { display: block; position: relative; z-index: 1; }
-.invitation > app-vine { position: absolute; inset: 0; z-index: 0; }
+.invitation > app-vine { position: absolute; inset: 0; z-index: 0; opacity: .58; }
 .invitation > app-petals { position: fixed; inset: 0 0 auto; max-width: var(--page); margin: 0 auto; z-index: 0; }
 
-// Chừa lề rộng hơn ở bên có cành lá.
+// Giữ trục nội dung ở giữa khi cành lá đổi bên.
 [data-vine] { padding: calc(var(--gap) / 2) var(--edge); }
-[data-vine=left] { padding-left: calc(var(--edge) + 30px); }
-[data-vine=right] { padding-right: calc(var(--edge) + 30px); }
 
-// Nút nổi bám mép thiệp, không bám mép màn hình.
 .quick { position: fixed; right: max(14px, 50% - var(--page) / 2 + 14px); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; display: grid; gap: 8px; }
 .quick :is(a, button) { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--moss); box-shadow: 0 2px 14px #2f352433; }
 .quick .playing { background: var(--moss); color: var(--paper); }
+@media (max-width: 520px) {
+  .quick { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
+  .quick button { order: -1; }
+}
+@media (min-width: 660px) {
+  .quick { right: calc(50% - var(--page) / 2 - 58px); }
+}
 // Điện thoại giữ trạng thái hover sau khi chạm, làm nút đã tắt trông như đang bật.
 @media (hover: hover) { .quick a:hover { background: var(--moss); color: var(--paper); } }
 .music-error { position: fixed; bottom: 20px; left: max(20px, 50% - var(--page) / 2 + 20px); max-width: 250px; background: var(--paper); padding: 12px; z-index: 11; }

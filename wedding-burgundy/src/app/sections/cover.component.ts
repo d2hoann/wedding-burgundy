@@ -40,8 +40,8 @@ const CORNERS = [
     </section>
   `,
   styles: `
-    .cover { position: fixed; inset: 0; max-width: var(--page); margin: 0 auto; z-index: 20; display: grid; place-items: center; overflow: hidden; cursor: pointer; background: var(--paper); transition: background-color 1.5s ease .7s; --unit: min(58 * var(--vw), 26vh); }
-    .words { position: relative; text-align: center; padding: 20px; max-width: calc(88 * var(--vw)); transition: opacity 1s ease; }
+    .cover { position: fixed; inset: 0; max-width: var(--page); margin: 0 auto; z-index: 20; display: grid; place-items: center; overflow: hidden; cursor: pointer; background: var(--paper); transition: background-color 1.5s ease .7s; --unit: min(51 * var(--vw), 23svh); }
+    .words { position: relative; text-align: center; padding: 14px; max-width: calc(88 * var(--vw)); transition: opacity 1s ease; }
     /* Từng dòng hiện nhẹ lên sau khi font tải xong. */
     .words:not(.ready) { visibility: hidden; }
     .ready > *, .ready h1 span { animation: appear-soft 1.9s var(--soft) backwards; }
@@ -49,18 +49,18 @@ const CORNERS = [
     .ready .date { animation-delay: .65s; }
     .ready .to { animation-delay: .95s; }
     .ready .button { animation-delay: 1.25s; }
-    h1 { font: 500 max(54px, min(15 * var(--vw), 11vh))/.98 var(--serif); letter-spacing: -.02em; color: var(--moss); }
+    h1 { font: 400 clamp(46px, min(15.5 * var(--vw), 10.5svh), 78px)/1.25 var(--script); letter-spacing: 0; color: var(--moss); }
     h1 span { display: block; }
-    h1 i { font: .8em/.8 var(--script); color: var(--leaf); }
-    .date { margin-top: 18px; font-size: 1.05em; }
-    .to { margin: clamp(22px, 5vh, 44px) 0 clamp(20px, 3.6vh, 32px); font-style: italic; color: var(--muted); }
+    h1 i { margin-right: .14em; font: .78em/.8 var(--script); color: var(--leaf); }
+    .date { margin-top: 16px; font-size: 1.05em; }
+    .to { margin: clamp(20px, 4svh, 34px) 0 20px; font-style: italic; color: var(--muted); }
     .to b { display: block; font: 600 1.35em/1.25 var(--serif); color: var(--text); overflow-wrap: anywhere; text-wrap: balance; }
 
     /* Vẽ cho góc trái dưới, ba góc kia lật lại. */
     .corner { position: absolute; width: 0; height: 0; }
     .bottom { bottom: -14px; }
     /* Lá che phần trên và dưới, chừa chữ ở giữa. */
-    .top { top: -14px; --unit: min(50 * var(--vw), 22vh); }
+    .top { top: -14px; --unit: min(43 * var(--vw), 19svh); }
     .left { left: -14px; }
     .right { right: -14px; }
     .bottom.right { transform: scaleX(-1); }

@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { WEDDING_DATE } from '../shared/wedding-date';
 import { WEDDING } from '../wedding-data';
 
-/** Đầu thiệp: ảnh cưới loang vào nền giấy như tranh màu nước, tên hai bạn và ngày cưới. */
+/** Đầu thiệp: ảnh cưới loang vào nền giấy như tranh màu nước và tên hai bạn. */
 @Component({
   selector: 'app-hero',
   standalone: true,
@@ -10,26 +9,27 @@ import { WEDDING } from '../wedding-data';
     <header id="home">
       <div class="photo"><img [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.focus" fetchpriority="high" /></div>
       <div class="words">
-        <h1>{{ w.groom }}<span><i>&</i> {{ w.bride }}</span></h1>
-        <p>{{ d.weekday }}, {{ d.dateText }}</p>
+        <p class="overline" lang="en">The wedding of</p>
+        <h1><span>{{ w.groom }}</span> <i>&amp;</i> <span>{{ w.bride }}</span></h1>
       </div>
     </header>
   `,
   styles: `
-    header { position: relative; min-height: 100svh; display: flex; flex-direction: column; }
-    /* Mask rộng hơn khung: chỉ mép dưới thấy vết loang, ba mép kia tràn ra ngoài. */
-    .photo { flex: 1 0 60svh; position: relative; overflow: hidden; -webkit-mask: url('/assets/decor/mask-photo.webp') 50% 100% / 136% 122% no-repeat; mask: url('/assets/decor/mask-photo.webp') 50% 100% / 136% 122% no-repeat; }
+    header { text-align: center; }
+    /* Chỉ loang mép dưới, giữ rõ đầu và hai bên nhân vật. */
+    .photo { position: relative; aspect-ratio: 10 / 12; max-height: 70svh; overflow: hidden; -webkit-mask: url('/assets/decor/mask-photo.webp') 50% 100% / 136% 122% no-repeat; mask: url('/assets/decor/mask-photo.webp') 50% 100% / 136% 122% no-repeat; }
     .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 4.5s cubic-bezier(.2,.6,.2,1) both; }
-    .words { padding: 6px var(--edge) 34px; }
-    h1 { font: 500 max(56px, 17.2 * var(--vw))/.96 var(--serif); letter-spacing: -.025em; color: var(--moss); animation: appear-soft 2.1s var(--soft) 1.1s backwards; }
-    h1 span { display: block; text-align: right; animation: appear-soft 2.1s var(--soft) 1.5s backwards; }
-    h1 i { font: .82em/.7 var(--script); color: var(--leaf); }
-    p { margin-top: 20px; animation: appear-soft 2.1s var(--soft) 2s backwards; }
-    @keyframes settle { from { transform: scale(1.1); } }
+    .words { padding: 10px clamp(14px, 4 * var(--vw), 26px) 32px; }
+    .overline { margin-bottom: 12px; font: 600 clamp(10px, 2.9 * var(--vw), 13px)/1.35 var(--serif); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); animation: appear-soft 1.6s var(--soft) .45s backwards; }
+    h1 { font: 400 clamp(40px, 11.4 * var(--vw), 60px)/1.25 var(--script); letter-spacing: 0; color: var(--moss); text-wrap: balance; }
+    h1 span { display: inline-block; animation: appear-soft 1.8s var(--soft) .8s backwards; }
+    h1 i { display: inline-block; margin-inline: .14em .18em; font: italic 500 .88em/.8 var(--display); color: var(--leaf); vertical-align: 0; animation: appear-soft 1.6s var(--soft) 1.05s backwards; }
+    h1 span:last-of-type { animation-delay: 1.25s; }
+    @keyframes settle { from { transform: scale(1.045); } }
+    @media (prefers-reduced-motion: reduce) { .overline, h1 span, h1 i, .photo img { animation: none; } }
   `
 })
 export class HeroComponent {
   readonly w = WEDDING;
-  readonly d = WEDDING_DATE;
   readonly photo = WEDDING.photos.hero;
 }

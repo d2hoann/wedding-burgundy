@@ -8,7 +8,7 @@ const KNOT = [
   ['bud-2', .56, .5, -.2, -24], ['bloom-2', .4, .3, .12, 10], ['bloom-4', .42, -.06, -.3, 0], ['bloom-3', .58, 0, 0, 0]
 ] as const;
 
-/** Lời báo tin theo thứ tự thiệp giấy: hai gia đình, lễ thành hôn của con, ảnh chung rồi tên hai bạn. */
+/** Lời báo tin của hai gia đình và ảnh chung của hai bạn. */
 @Component({
   selector: 'app-ceremony',
   standalone: true,
@@ -16,49 +16,50 @@ const KNOT = [
   template: `
     <section id="ceremony" aria-labelledby="ceremony-title">
       <div class="words">
-        <h2 class="title" id="ceremony-title" appReveal>Hai gia đình trân&nbsp;trọng báo&nbsp;tin</h2>
-        <div class="hosts" appReveal>
+        <h2 class="eyebrow" id="ceremony-title" appReveal>Gia đình hai bên</h2>
+        <div class="hosts">
           @for (family of families; track family.side) {
             <div>
-              <p class="label">{{ family.side }}</p>
-              @for (parent of family.parents; track parent) { <p>{{ parent }}</p> }
-              <p class="home">{{ family.address }}</p>
+              <p class="label" appReveal>{{ family.side }}</p>
+              @for (parent of family.parents; track parent) { <p appReveal>{{ parent }}</p> }
+              <p class="person" appReveal>{{ family.role }}: {{ family.name }}</p>
             </div>
           }
         </div>
-        <p class="lead" appReveal>Lễ thành hôn của con chúng tôi</p>
+        <p class="lead" appReveal>Trân trọng kính mời Quý khách đến dự bữa cơm thân mật chung vui cùng gia đình chúng tôi.</p>
       </div>
-      <div class="picture" appReveal>
-        <img class="photo" [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.focus" loading="lazy" />
+      <div class="picture photo-reveal" appReveal>
+        <div class="photo-edge"><img class="photo photo-image" [src]="photo.src" [alt]="photo.alt" [style.object-position]="photo.focus" loading="lazy" /></div>
         <div class="knot" aria-hidden="true">
           @for (item of knot; track $index) {
             <img [src]="'assets/decor/' + item[0] + '.webp'" alt="" [style.--size]="item[1]" [style.--x]="item[2]" [style.--y]="item[3]" [style.rotate]="item[4] + 'deg'" />
           }
         </div>
       </div>
-      <h3 appReveal><span>{{ w.groom }}</span> <span><i>&</i> {{ w.bride }}</span></h3>
     </section>
   `,
   styles: `
     section { text-align: center; }
-    .hosts { display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin-top: 26px; line-height: 1.4; font-size: min(1em, 4.9 * var(--vw)); }
-    .hosts > div { padding: 4px 6px; }
+    .eyebrow { font: 500 clamp(12px, 3.2 * var(--vw), 15px)/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--moss); }
+    .hosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; line-height: 1.4; font-size: clamp(17px, 5 * var(--vw), 20px); }
+    .hosts > div { display: flex; flex-direction: column; min-width: 0; padding: 3px 8px; overflow-wrap: anywhere; }
+    .hosts .label { padding-bottom: 7px; text-transform: uppercase; letter-spacing: .09em; font-size: 11px; }
     .hosts > div + div { border-left: 1px solid color-mix(in srgb, var(--leaf) 55%, transparent); }
-    .home { color: var(--muted); font-style: italic; }
-    .lead { margin-top: 24px; font-style: italic; font-size: 1.15em; color: var(--muted); }
-    .picture { position: relative; margin-top: 30px; --knot: calc(30 * var(--vw)); }
-    .photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; -webkit-mask: url('/assets/decor/mask-photo.webp') center / 100% 100%; mask: url('/assets/decor/mask-photo.webp') center / 100% 100%; }
+    .person { margin-top: auto; padding-top: 8px; color: var(--muted); font-style: italic; }
+    .lead { margin-top: 26px; font-style: italic; color: var(--muted); }
+    .picture { position: relative; max-width: 360px; margin: 20px auto 0; --knot: clamp(60px, 18 * var(--vw), 94px); }
+    .photo-edge { overflow: hidden; }
+    .photo { width: 100%; aspect-ratio: 599 / 898; object-fit: contain; }
     .knot { position: absolute; left: 9%; bottom: 5%; }
     .knot img { position: absolute; max-width: none; width: calc(var(--knot) * var(--size)); left: calc(var(--knot) * var(--x)); top: calc(var(--knot) * var(--y)); translate: -50% -50%; }
-    h3 { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .22em; margin-top: 34px; font: 400 calc(9.4 * var(--vw))/1.25 var(--script); color: var(--moss); }
-    h3 i { font-style: normal; font-size: .8em; color: var(--leaf); }
   `
 })
 export class CeremonyComponent {
-  readonly w = WEDDING;
   readonly knot = KNOT;
   readonly photo = WEDDING.photos.couple;
   // Bố hoặc mẹ để trống thì bỏ qua dòng đó.
-  readonly families = [{ side: 'Nhà trai', ...WEDDING.groomFamily }, { side: 'Nhà gái', ...WEDDING.brideFamily }]
-    .map(({ side, father, mother, address }) => ({ side, address, parents: [father, mother].filter(Boolean) }));
+  readonly families = [
+    { side: 'Nhà trai', role: 'Chú rể', name: WEDDING.groomFullName, ...WEDDING.groomFamily },
+    { side: 'Nhà gái', role: 'Cô dâu', name: WEDDING.brideFullName, ...WEDDING.brideFamily }
+  ].map(({ side, role, name, father, mother }) => ({ side, role, name, parents: [father, mother].filter(Boolean) }));
 }

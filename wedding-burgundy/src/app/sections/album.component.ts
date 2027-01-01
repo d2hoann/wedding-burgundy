@@ -11,9 +11,17 @@ import { WEDDING } from '../wedding-data';
   imports: [IconComponent, RevealDirective],
   template: `
     <section id="album" aria-labelledby="album-title">
-      <h2 class="title" id="album-title" appReveal>Chúng mình, bên nhau</h2>
+      <h2 class="title" id="album-title" appReveal>Chúng mình, <span>bên nhau</span></h2>
       <div class="mosaic">
-        @for (photo of photos; track $index) { <button type="button" appReveal (click)="openPhoto($event, $index)" [attr.aria-label]="'Phóng to: ' + photo.alt"><img [src]="photo.src" alt="" [style.object-position]="photo.focus" loading="lazy" /></button> }
+        @for (column of columns; track $index) {
+          <div class="mosaic-column">
+            @for (item of column; track item.index) {
+              <button type="button" class="photo-reveal" [class.square]="item.photo.shape === 'square'" appReveal (click)="openPhoto($event, item.index)" [attr.aria-label]="'Phóng to: ' + item.photo.alt">
+                <span class="photo-edge"><img class="photo-image" [src]="item.photo.src" alt="" [style.object-position]="item.photo.focus" loading="lazy" /></span>
+              </button>
+            }
+          </div>
+        }
       </div>
     </section>
     <!-- dialog có sẵn: giữ focus, phím Escape và khóa nền. -->
@@ -28,13 +36,14 @@ import { WEDDING } from '../wedding-data';
     </dialog>
   `,
   styles: `
-    /* Cứ 6 ảnh lặp lại một kiểu ghép; ảnh cuối tự giãn ra để không bị hở ô. */
-    .mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 38px; }
-    .mosaic button { position: relative; aspect-ratio: 3 / 4; padding: 0; border: 0; overflow: hidden; background: #e6dfca; cursor: zoom-in; }
-    .mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-    .mosaic button:hover img { transform: scale(1.035); }
-    .mosaic button:nth-child(3n+1), .mosaic button:last-child:nth-child(3n+2) { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
-    .mosaic button:nth-child(6n+4), .mosaic button:last-child:nth-child(3n+2) { aspect-ratio: 3 / 2; }
+    h2 span { display: block; }
+    .mosaic { --photo-gap: clamp(6px, 2 * var(--vw), 10px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--photo-gap); margin-top: 24px; }
+    .mosaic-column { display: grid; gap: var(--photo-gap); min-width: 0; }
+    .mosaic button { position: relative; width: 100%; min-width: 0; aspect-ratio: 599 / 898; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .mosaic .photo-edge { position: absolute; inset: 0; overflow: hidden; clip-path: none; border-radius: 7px; }
+    .mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .mosaic .square { aspect-ratio: 1; }
+    .mosaic .square img { object-fit: cover; }
     .lightbox { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; padding: 60px 16px 16px; background: #1d2417f7; color: var(--paper); }
     .lightbox[open] { display: grid; place-items: center; animation: fade .3s ease both; }
     .lightbox-content { position: relative; width: min(760px, 100%); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
@@ -49,6 +58,8 @@ import { WEDDING } from '../wedding-data';
 })
 export class AlbumComponent implements OnDestroy {
   readonly photos = WEDDING.album;
+  private readonly indexedPhotos = this.photos.map((photo, index) => ({ photo, index }));
+  readonly columns = [0, 1].map(column => this.indexedPhotos.filter(({ index }) => index % 2 === column));
   readonly active = signal(0);
   readonly lightboxOpen = signal(false);
   private readonly body = inject(DOCUMENT).body;

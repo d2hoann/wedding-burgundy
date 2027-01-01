@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 
 /** Mỗi dòng một cánh: vị trí ngang (%), cỡ (px), thời gian rơi (giây), đã rơi được bao lâu lúc bắt đầu (giây). Thêm bớt dòng là đổi độ dày. */
 const PETALS = [
-  [6, 13, 23, 4], [19, 10, 28, 19], [31, 15, 21, 11], [44, 11, 26, 1],
-  [58, 14, 24, 16], [70, 10, 29, 8], [82, 15, 22, 20], [94, 12, 27, 13]
+  [6, 13, 23, 4], [19, 10, 28, 19], [25, 12, 25, 6], [31, 15, 21, 11], [44, 11, 26, 1],
+  [58, 14, 24, 16], [70, 10, 29, 8], [76, 12, 26, 16], [82, 15, 22, 20], [94, 12, 27, 13]
 ] as const;
 
 /** Vài cánh hoa rơi chậm phía sau chữ và ảnh; máy bật giảm chuyển động thì không hiện. */

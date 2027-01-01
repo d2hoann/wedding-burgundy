@@ -15,16 +15,16 @@ import { WEDDING } from '../wedding-data';
     </section>
   `,
   styles: `
-    p { margin-top: 16px; max-width: 24em; color: var(--muted); }
-    ul { display: flex; margin: 36px 0 0; padding: 0; list-style: none; }
-    li { flex: 1 1 0; min-width: 0; text-align: center; font-size: .9em; line-height: 1.3; }
+    section { text-align: center; }
+    p { margin: 13px auto 0; max-width: 22em; color: var(--muted); }
+    ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; max-width: 375px; margin: 23px auto 0; padding: 0; list-style: none; }
+    li { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: clamp(15px, 4.4 * var(--vw), 18px); line-height: 1.15; }
     /* Viền mảnh để màu sáng vẫn nổi trên nền giấy. */
-    span { display: block; margin: 0 -14%; filter: drop-shadow(0 0 1px #5b614999); }
-    i { display: block; height: 130px; }
+    span { display: block; width: 90%; margin-inline: auto; filter: drop-shadow(0 0 1px #5b614999); }
+    i { display: block; height: clamp(52px, 17 * var(--vw), 78px); }
     li:nth-child(odd) span { rotate: -4deg; }
-    li:nth-child(even) span { rotate: 5deg; translate: 0 14px; }
+    li:nth-child(even) span { rotate: 5deg; }
     li:nth-child(even) i { transform: scaleX(-1); }
-    li { display: flex; flex-direction: column; gap: 22px; }
   `
 })
 export class DressCodeComponent {

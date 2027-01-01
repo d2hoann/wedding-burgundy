@@ -23,12 +23,13 @@ import { WEDDING } from '../wedding-data';
     </section>
   `,
   styles: `
-    section > p { margin: 16px 0 28px; max-width: 25em; color: var(--muted); }
-    .codes:not([hidden]) { display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 40px; animation: unfold .8s ease both; }
-    figure { margin: 0; width: 220px; }
-    figure img, figure p { width: 220px; height: 220px; background: #fff; }
+    section { text-align: center; }
+    section > p { margin: 13px auto 20px; max-width: 22em; color: var(--muted); }
+    .codes:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 26px; animation: unfold .8s ease both; }
+    figure { flex: 1 1 150px; max-width: 220px; margin: 0; }
+    figure img, figure p { width: 100%; height: auto; aspect-ratio: 1; background: #fff; }
     figure img { object-fit: contain; padding: 10px; }
-    figure p { display: grid; place-items: center; padding: 30px; text-align: center; font-style: italic; color: var(--muted); }
+    figure p { display: grid; place-items: center; padding: 16px; font-style: italic; color: var(--muted); }
     figcaption { margin-top: 12px; font: 500 28px/1.2 var(--serif); color: var(--moss); }
     figcaption span { display: block; }
     @keyframes unfold { from { opacity: 0; transform: translateY(20px); } }

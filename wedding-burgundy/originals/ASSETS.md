@@ -1,5 +1,26 @@
 # Demo image assets
 
+## Current wedding photographs
+
+Ten original JPEG photographs supplied by the user are stored in `public/assets/photos/` without retouching or recompression. All are 599 × 898 pixels. The invitation displays six selected photographs across the hero, ceremony and album. Photos 4 and 7 from the initial upload are byte-identical, so one copy is stored.
+
+- `couple-garden-portrait.jpg`: supplied photo 1; hero only.
+- `couple-garden-moment.jpg`: supplied photo 2; retained as an unused alternative because the pose resembles `couple-garden-handhold.jpg`.
+- `bride-garden-portrait.jpg`: supplied photo 3; retained as an unused alternative because the pose resembles `bride-garden-full.jpg`.
+- `couple-studio-full.jpg`: supplied photo 4 / 7; full-length studio portrait.
+- `couple-studio-portrait.jpg`: supplied photo 5; ceremony portrait only.
+- `couple-garden-veil.jpg`: supplied photo 6; groom holding the bride's veil.
+- `couple-garden-handhold.jpg`: additional supplied photograph; bride looking down while holding the groom's hand in the garden.
+- `bride-garden-full.jpg`: unused full-length bridal portrait beside a garden reception table.
+- `groom-studio-portrait.jpg`: unused solo studio portrait of the groom.
+- `couple-studio-handkiss.jpg`: groom kissing the bride's hand in the studio.
+
+The album displays four photographs of the couple in two staggered columns. The close-up hand-holding photograph uses a square thumbnail with a high focal point. The lightbox displays each complete original photograph.
+
+`public/assets/share-couple.jpg` is a separate user-supplied full-length studio portrait (599 × 898 px, unmodified), used by the Open Graph and Twitter link previews.
+
+The original demo photographs and text-only link preview remain as unused files. Garden decorations and watercolor masks remain in use.
+
 Created on 2026-10-19 with the built-in ImageGen tool. All people depicted are fictional adults. Replace these demo photographs with the couple's own photos before sharing a real invitation. Images are optimized to WebP for the website; original generated images remain in the local ImageGen output directory.
 
 - `wedding-portrait.webp`: 1000px-wide editorial wedding portrait, approximately 85KB.

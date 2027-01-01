@@ -10,7 +10,8 @@ Dự án Angular standalone. Trên máy tính, thiệp cũng hiện như trên �
 - Ảnh đầu thiệp loang mép như tranh màu nước; thay ảnh nào cũng tự có mép loang.
 - Chữ và ảnh hiện lên nhẹ nhàng, dòng sau nối dòng trước (`appReveal`); nhịp chỉnh ở `.reveal-ready` trong `src/styles.scss`.
 - Album ghép khít thành một khối; phóng to toàn màn hình, vuốt ngang trên điện thoại, phím mũi tên đổi ảnh, Escape đóng.
-- Tuần cưới, liên kết thêm lịch Google, chỉ đường, đếm ngược, màu trang phục và hộp quà.
+- Lịch cả tháng với ngày cưới đánh dấu bằng trái tim, liên kết thêm lịch Google, chỉ đường, màu trang phục và hộp quà.
+- Lịch và địa điểm hai nhà trình bày như hai tấm thiệp vòm: nhà gái hồng đất, nhà trai xanh olive, cổng hoa minh họa, tên viết tay và biểu tượng nhẫn nối hai bên. Nút chỉ đường hiện khi có link bản đồ cho địa điểm đó.
 - Khách để yên quá 4 giây thì trang tự trôi chậm xuống, chạm vào là dừng; chỉnh thời gian chờ và tốc độ ở đầu `src/app/shared/auto-scroll.ts`.
 - Nhạc nền phát khi khách chạm mở thiệp, tắt bật bằng nút nốt nhạc; rời trang thì tạm ngưng, quay lại phát tiếp.
 - Hỗ trợ `prefers-reduced-motion`, focus bằng bàn phím và dialog ảnh có quản lý focus.
@@ -34,19 +35,21 @@ npm run build
 
 ## Thay ảnh cưới thật
 
+Ảnh cưới giữ nguyên JPG 599 × 898 px. Ảnh đứng bên nhau ngoài vườn làm ảnh đầu thiệp, ảnh nhìn nhau trong studio ở phần báo tin. Album xếp bốn ảnh chụp đôi thành hai cột so le. Chạm để xem toàn bộ ảnh gốc.
+
 1. Thu nhỏ ảnh trước (ảnh máy chụp thường 5–10 MB, khách mở thiệp sẽ rất chậm): dùng https://squoosh.app, cạnh dài khoảng 1600px, lưu WebP hoặc JPG, dưới 300 KB mỗi ảnh. Ảnh HEIC của iPhone phải đổi sang JPG/WebP.
 2. Chép vào `public/assets/photos/`. Đặt **trùng tên file cũ** thì xong luôn, không phải sửa code. Tên hoặc đuôi khác (ví dụ `.jpg`) thì sửa tên trong `src/app/wedding-data.ts`.
 
 | File | Hiện ở đâu | Khung |
 |---|---|---|
-| `hero.webp` | Ảnh lớn đầu thiệp | dọc 2:3 |
-| `couple.webp` | Ảnh chung hai bạn ở phần báo tin; góc trái dưới có chùm hoa che | dọc 4:5 |
-| `album-01.webp` … | Album, theo thứ tự trong `album`; ảnh đầu hiện lớn nhất | dọc hoặc ngang |
+| `couple-garden-portrait.jpg` | Ảnh lớn đầu thiệp | dọc 2:3 |
+| `couple-studio-portrait.jpg` | Ảnh chung hai bạn ở phần báo tin; góc trái dưới có chùm hoa che | dọc 2:3 |
+| Bốn file `.jpg` trong `album` | Album hai cột so le | dọc 2:3 và vuông |
 
-Ảnh tỉ lệ nào cũng được, khung tự cắt. Nếu mất đầu hay lệch người, thêm điểm giữ lại ở tham số thứ ba:
+Ảnh đầu thiệp tự cắt cho vừa khung. Phần báo tin và album dùng khung dọc mặc định. Truyền `'square'` ở tham số thứ tư của `photo(...)` để dùng ô vuông cho ảnh cận trong album. Tham số thứ ba giữ vị trí khuôn mặt khi ảnh được cắt cho vừa khung:
 
 ```ts
-hero: photo('hero.webp', 'Cô dâu chú rể trong vườn hồng', '50% 14%'), // ngang 50%, dọc 14% từ trên xuống
+hero: photo('couple-garden-portrait.jpg', 'Cô dâu chú rể đứng bên nhau trong khu vườn', '50% 10%'), // ngang 50%, dọc 10% từ trên xuống
 ```
 
 Thêm hoặc bớt ảnh album: thêm hoặc xóa một dòng `photo(...)` trong `album`, khối ảnh tự ghép lại, không hở ô.
@@ -57,22 +60,16 @@ Chép đè `public/assets/music.mp3` (nên dưới 4 MB, MP3 96–128 kbps để
 
 ## Ảnh hiện khi gửi link
 
-Messenger, Zalo, Facebook hiện `public/assets/share.jpg` (1200 × 630) khi khách nhận link. Tên và ngày nằm sẵn trong ảnh nên đổi tên, ngày hoặc tên miền thì:
+Ảnh xem trước hiện dùng `public/assets/share-couple.jpg`: ảnh studio do hai bạn cung cấp, giữ nguyên JPG 599 × 898 px. Các thẻ `og:image` và `twitter:image` trong `src/index.html` trỏ tới ảnh này bằng URL đầy đủ. Cách cắt ảnh trong khung xem trước tùy ứng dụng chia sẻ.
 
-1. Sửa chữ trong `originals/share-image.html`.
-2. Chụp lại (PowerShell, đứng ở thư mục dự án):
-
-   ```powershell
-   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD\public\assets\share.jpg" "$PWD\originals\share-image.html"
-   ```
-
-3. Sửa các thẻ `og:` trong `src/index.html`.
+Đổi ảnh: thay file và cập nhật kích thước, mô tả ảnh trong `src/index.html`. Đổi tên miền thì sửa URL ảnh ở cả Open Graph và Twitter. Mẫu thiệp chữ cũ (`share.jpg`, `originals/share-image.html`) vẫn giữ để tham khảo nhưng không còn được dùng cho link preview.
 
 Các ứng dụng nhớ khung xem trước cũ. Sau khi đăng bản mới, vào https://developers.facebook.com/tools/debug/ dán link rồi bấm Scrape Again; Zalo thì dùng https://developers.zalo.me/tools/debug-sharing.
 
 ## Chỉnh nội dung
 
-- `src/app/wedding-data.ts`: tên, gia đình, ngày giờ, địa điểm, bản đồ, màu trang phục, QR mừng cưới, nhạc. Ngày cưới chỉ sửa ở `weddingISO`; thứ, âm lịch, tuần cưới và đếm ngược tự tính theo.
+- `src/app/wedding-data.ts`: tên, gia đình, lịch, địa điểm, bản đồ, màu trang phục, QR mừng cưới và nhạc. Lịch mỗi nhà nằm trong `schedule`; ngày trên bìa và dấu trái tim lấy từ `schedule.groomCeremony`. Cập nhật `lunarText` theo thiệp in khi đổi ngày.
+- Nút thêm vào Google Calendar lấy giờ và địa điểm lễ Thành Hôn. Để hiện nút chỉ đường, điền `mapUrl` vào địa điểm tương ứng trong `schedule`.
 - `src/index.html`: tiêu đề và khung xem trước khi gửi link; sửa tay khi đổi tên cô dâu chú rể.
 - `src/styles.scss`: màu, font và bề rộng thiệp (`--page`) nằm ở `:root` đầu file. Cỡ co giãn theo bề rộng thì dùng `var(--vw)`, đừng dùng `vw`, vì `vw` tính theo màn hình chứ không theo thiệp. Màu của lá và hoa nằm sẵn trong ảnh ở `decor/`.
 - `src/app/app.component.html`: thứ tự các phần; `data-vine="left|right"` là bên cành lá chạy qua.
@@ -96,7 +93,6 @@ src/app/
 
 ## Giới hạn bản demo
 
-- Ảnh trong bản demo được tạo bằng **AI**, không phải ảnh của cặp đôi thật. Xem prompt và danh sách tài nguyên tại `originals/ASSETS.md`.
-- Ngày cưới/địa chỉ/tên người đều là mẫu. URL bản đồ chỉ mở tìm kiếm chung chứ chưa phải tọa độ địa điểm chính xác.
+- Ảnh cưới hiện do hai bạn cung cấp. Ảnh AI mẫu cũ vẫn nằm trong assets nhưng không còn dùng trong thiệp. Xem danh sách tài nguyên tại `originals/ASSETS.md`.
 - QR chưa thiết lập để tránh hiển thị nhầm thông tin nhận tiền.
 - Dự án không sao chép mã nguồn hay tài nguyên độc quyền của website tham khảo.
